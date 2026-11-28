@@ -1,59 +1,105 @@
-"""Focused correctness checks for Unicode span creation and slot validation."""
+"""Location spans must survive assembly, and reviewed batches must stay intact."""
 
 import tempfile
 import unittest
 from pathlib import Path
 
-from preview_tools import assemble, build
+from generation_pilot.preview_tools import assemble, build
 
 
-class AssemblyTests(unittest.TestCase):
+class LocationAssemblyTests(unittest.TestCase):
     def setUp(self):
-        self.bank = {
+        self.locations = {
             "city": {"resource_id": "city", "surface": "Чернівцях"},
             "street": {"resource_id": "street", "surface": "вул. Солом’янська, 28-б"},
         }
 
-    def test_unicode_repeated_mentions_and_full_address(self):
-        draft = "👨‍👩‍👧 У <LOC_1>.\nНа <LOC_2>; знову у <LOC_3> е\u0301."
-        specs = [
-            {"placeholder": f"<LOC_{i}>", "resource_id": key}
-            for i, key in enumerate(["city", "street", "city"], 1)
+    def test_repeated_city_mentions_get_separate_spans(self):
+        draft = "У <LOC_1> обмежили рух. Увечері у <LOC_2> відкриють проїзд."
+        slots = [
+            {"placeholder": "<LOC_1>", "resource_id": "city"},
+            {"placeholder": "<LOC_2>", "resource_id": "city"},
         ]
-        text, spans, locations, edit_map = assemble(draft, specs, self.bank)
-        self.assertEqual(locations, ["Чернівцях", "вул. Солом’янська, 28-б", "Чернівцях"])
-        self.assertEqual([text[a:b] for a, b in spans], locations)
-        self.assertEqual(spans[0][0], len("👨‍👩‍👧 У "))
-        self.assertTrue(text.endswith("е\u0301."))
-        self.assertEqual(len([e for e in edit_map if e["kind"] == "location"]), 3)
 
-    def test_negative(self):
-        text, spans, locations, _ = assemble("Завтра прийому не буде.", [], self.bank)
-        self.assertEqual(text, "Завтра прийому не буде.")
+        text, spans, mentions, edit_map = assemble(draft, slots, self.locations)
+
+        self.assertEqual(text, "У Чернівцях обмежили рух. Увечері у Чернівцях відкриють проїзд.")
+        self.assertEqual(mentions, ["Чернівцях", "Чернівцях"])
+        self.assertEqual([text[start:end] for start, end in spans], mentions)
+        self.assertLess(spans[0][1], spans[1][0])
+        inserted_locations = [step for step in edit_map if step["kind"] == "location"]
+        self.assertEqual([step["final_span"] for step in inserted_locations], spans)
+
+    def test_emoji_does_not_shift_character_offsets(self):
+        draft = "👨‍👩‍👧 У <LOC_1> обговорюють меню кафе\u0301."
+        slots = [{"placeholder": "<LOC_1>", "resource_id": "city"}]
+
+        text, spans, mentions, _ = assemble(draft, slots, self.locations)
+
+        # The family emoji includes joiners; offsets count Unicode code points.
+        self.assertEqual(spans, [[8, 17]])
+        self.assertEqual(text[8:17], "Чернівцях")
+        self.assertEqual(mentions, ["Чернівцях"])
+        self.assertTrue(text.endswith("кафе\u0301."))
+
+    def test_address_span_keeps_the_house_number_and_suffix(self):
+        draft = "📍 Зустріч на <LOC_1>."
+        slots = [{"placeholder": "<LOC_1>", "resource_id": "street"}]
+
+        text, spans, mentions, _ = assemble(draft, slots, self.locations)
+
+        self.assertEqual(text, "📍 Зустріч на вул. Солом’янська, 28-б.")
+        self.assertEqual(mentions, ["вул. Солом’янська, 28-б"])
+        start, end = spans[0]
+        self.assertEqual(text[start:end], "вул. Солом’янська, 28-б")
+        self.assertEqual(text[end:], ".")
+
+    def test_post_without_locations_is_left_unchanged(self):
+        draft = "Завтра прийому не буде."
+
+        text, spans, mentions, _ = assemble(draft, [], self.locations)
+
+        self.assertEqual(text, draft)
         self.assertEqual(spans, [])
-        self.assertEqual(locations, [])
+        self.assertEqual(mentions, [])
 
-    def test_repeated_or_missing_placeholder_rejected(self):
-        slot = [{"placeholder": "<LOC_1>", "resource_id": "city"}]
-        for draft in ["<LOC_1> і <LOC_1>", "У місті.", "<LOC_2>"]:
-            with self.subTest(draft=draft), self.assertRaises(ValueError):
-                assemble(draft, slot, self.bank)
+    def test_each_declared_slot_must_appear_once(self):
+        slots = [{"placeholder": "<LOC_1>", "resource_id": "city"}]
+        invalid_drafts = {
+            "used twice": "<LOC_1> і <LOC_1>",
+            "not used": "У місті відновили рух.",
+            "wrong slot": "У <LOC_2> відновили рух.",
+        }
 
-    def test_undeclared_and_malformed_slots_rejected(self):
-        for draft in ["<LOC_1>", "<LOC_bad>"]:
-            with self.subTest(draft=draft), self.assertRaises(ValueError):
-                assemble(draft, [], self.bank)
+        for reason, draft in invalid_drafts.items():
+            with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, "exactly once"):
+                assemble(draft, slots, self.locations)
 
-    def test_build_preserves_existing_reviewed_records(self):
+    def test_undeclared_or_malformed_slots_cannot_reach_the_final_text(self):
+        invalid_drafts = {
+            "undeclared location": "У <LOC_1> відновили рух.",
+            "malformed slot": "У <LOC_bad> відновили рух.",
+        }
+
+        for reason, draft in invalid_drafts.items():
+            with self.subTest(reason=reason), self.assertRaises(ValueError):
+                assemble(draft, [], self.locations)
+
+
+class PreviewBatchTests(unittest.TestCase):
+    def test_build_does_not_overwrite_an_existing_review(self):
         with tempfile.TemporaryDirectory() as directory:
             batch = Path(directory)
             records = batch / "candidates.jsonl"
-            records.write_text("reviewed records must remain unchanged\n")
+            saved_review = '{"candidate_id": "preview_001", "review_status": "accepted"}\n'
+            records.write_text(saved_review)
+
             with self.assertRaisesRegex(ValueError, "Candidates already exist"):
                 build(batch)
-            self.assertEqual(records.read_text(), "reviewed records must remain unchanged\n")
 
-    def test_build_rejects_conflicting_correction_modes(self):
+            self.assertEqual(records.read_text(), saved_review)
+
+    def test_recipe_revision_and_editorial_corrections_cannot_run_together(self):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaisesRegex(ValueError, "either a recipe revision or editorial"):
                 build(Path(directory), apply_revision=True, apply_editorial=True)

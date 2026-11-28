@@ -1,12 +1,9 @@
-"""Check domain labels, dependency grouping, and uncertainty calculations."""
+"""Related posts stay together, and AUC intervals keep their intended meaning."""
 
-import sys
 import unittest
-from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from evaluation.domain_classifier import mask_cues
 from generation_pilot.run_adversarial import (
     _bootstrap,
@@ -15,51 +12,83 @@ from generation_pilot.run_adversarial import (
 )
 
 
-class AdversarialTests(unittest.TestCase):
-    def test_masking_preserves_location_text_and_matches_old_notebook(self):
-        text = "🚌 У Львові\n\nДеталі https://example.org/a та www.example.org 🧤"
-        masked = mask_cues(text)
-        self.assertIn("У Львові", masked)
-        for removed in ["\n", "https://", "www.", "🚌", "🧤"]:
-            self.assertNotIn(removed, masked)
+class DomainClassificationTests(unittest.TestCase):
+    def test_masking_removes_formatting_but_keeps_the_place_name(self):
+        post = "🚌 У Львові\n\nДеталі https://example.org/a та www.example.org 🧤"
 
-    def test_dependency_groups_are_transitive(self):
-        rows = [
-            {"template_family": "fit_a", "parent_group_ids": ["p1"]},
-            {"template_family": "fit_b", "parent_group_ids": ["p1", "p2"]},
-            {"template_family": "fit_c", "parent_group_ids": ["p2"]},
-            {"template_family": "fit_d", "parent_group_ids": []},
-            {"template_family": "fit_d", "parent_group_ids": []},
+        masked = mask_cues(post)
+
+        self.assertEqual(masked.split(), ["У", "Львові", "Деталі", "та"])
+        self.assertNotIn("\n", masked)
+
+    def test_posts_from_the_same_source_parent_stay_together(self):
+        posts = [
+            {"template_family": "fit_weather_list", "parent_group_ids": ["source_101"]},
+            {"template_family": "fit_weather_update", "parent_group_ids": ["source_101"]},
         ]
-        groups = _dependency_groups(rows)
-        self.assertEqual(len(set(groups[:3])), 1)
-        self.assertEqual(groups[3], groups[4])
-        self.assertNotEqual(groups[0], groups[3])
 
-    def test_split_rejects_shared_groups_even_with_distinct_text(self):
-        rows = pd.DataFrame(
+        morning_group, evening_group = _dependency_groups(posts)
+
+        self.assertEqual(morning_group, evening_group)
+
+    def test_a_post_using_two_parents_connects_both_groups(self):
+        posts = [
+            {"template_family": "fit_weather_brief", "parent_group_ids": ["source_101"]},
+            {
+                "template_family": "fit_weather_list",
+                "parent_group_ids": ["source_101", "source_102"],
+            },
+            {"template_family": "fit_weather_update", "parent_group_ids": ["source_102"]},
+        ]
+
+        first_group, combined_group, last_group = _dependency_groups(posts)
+
+        self.assertEqual(first_group, combined_group)
+        self.assertEqual(combined_group, last_group)
+
+    def test_shared_templates_are_grouped_without_merging_unrelated_posts(self):
+        posts = [
+            {"template_family": "fit_transport_brief", "parent_group_ids": []},
+            {"template_family": "fit_transport_brief", "parent_group_ids": []},
+            {"template_family": "fit_municipal_list", "parent_group_ids": []},
+        ]
+
+        first_group, reused_template_group, unrelated_group = _dependency_groups(posts)
+
+        self.assertEqual(first_group, reused_template_group)
+        self.assertNotEqual(first_group, unrelated_group)
+
+    def test_related_posts_cannot_cross_the_fit_evaluation_split(self):
+        posts = pd.DataFrame(
             [
-                {"domain_pool": "fit", "group_id": "shared", "text": "one", "label": 0},
-                {"domain_pool": "fit", "group_id": "f", "text": "two", "label": 1},
-                {"domain_pool": "evaluation", "group_id": "shared", "text": "three", "label": 0},
-                {"domain_pool": "evaluation", "group_id": "e", "text": "four", "label": 1},
-            ]
+                ("fit", "water_notice", "У Чернівцях відновили водопостачання.", 0),
+                ("fit", "target_001", "🚧 Ремонт завершили, проїзд відкритий.", 1),
+                ("evaluation", "water_notice", "У Чернівцях знову є вода.", 0),
+                ("evaluation", "target_002", "Завтра автобуси курсуватимуть довше.", 1),
+            ],
+            columns=["domain_pool", "group_id", "text", "label"],
         )
-        with self.assertRaisesRegex(ValueError, "dependency group"):
-            _check_partition(rows)
 
-    def test_bootstrap_retains_auc_orientation_and_ties(self):
-        original = [
-            {"example_id": "a", "label": 0, "group_id": "a", "score": 0.0},
-            {"example_id": "b", "label": 0, "group_id": "b", "score": 0.1},
-            {"example_id": "x", "label": 1, "group_id": "x", "score": 0.9},
-            {"example_id": "y", "label": 1, "group_id": "y", "score": 1.0},
+        with self.assertRaisesRegex(ValueError, "dependency group"):
+            _check_partition(posts)
+
+    def test_bootstrap_compares_perfect_separation_with_tied_scores(self):
+        # Label 0 is source text; label 1 is a target post.
+        separated_scores = [
+            {"example_id": "source_01", "label": 0, "group_id": "source_01", "score": 0.0},
+            {"example_id": "source_02", "label": 0, "group_id": "source_02", "score": 0.1},
+            {"example_id": "target_01", "label": 1, "group_id": "target_01", "score": 0.9},
+            {"example_id": "target_02", "label": 1, "group_id": "target_02", "score": 1.0},
         ]
-        synthetic = [{**r, "score": 0.5} for r in original]
-        result = _bootstrap({"original": original, "synthetic": synthetic}, 30, 42)
-        self.assertEqual(result["original"], [1.0, 1.0])
-        self.assertEqual(result["synthetic"], [0.5, 0.5])
-        self.assertEqual(result["delta"], [0.5, 0.5])
+        tied_scores = [{**row, "score": 0.5} for row in separated_scores]
+
+        intervals = _bootstrap(
+            {"original": separated_scores, "synthetic": tied_scores}, samples=30, seed=42
+        )
+
+        self.assertEqual(intervals["original"], [1.0, 1.0])
+        self.assertEqual(intervals["synthetic"], [0.5, 0.5])
+        self.assertEqual(intervals["delta"], [0.5, 0.5])
 
 
 if __name__ == "__main__":
