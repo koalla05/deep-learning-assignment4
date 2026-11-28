@@ -5,6 +5,13 @@ notebook 02 are incorporated in `ner/recipes.py`: two epochs on sentences, then 
 posts. AdamW and the other baseline settings remain unchanged. Each encoder still compares its own
 learning rates before training the remaining folds.
 
+## Saved results
+
+Completed runs' small, checksum-verified exports are in [results/](results/README.md), with a
+[comparison table](results/2026-11-28/summary.csv). The
+[solo Kaggle results](KAGGLE_RESULTS_2026-11-28.md) record actual public leaderboard scores.
+Weights and recovery checkpoints remain on Drive; the results guide explains what to copy into Git.
+
 ## Start a run
 
 ### Resume the rescued experiment

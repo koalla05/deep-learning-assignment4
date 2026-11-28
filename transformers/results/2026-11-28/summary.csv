@@ -1,0 +1,11 @@
+run,model,fold,learning_rate,cv_f1,synthetic_f1,half_A_f1,half_B_f1,gold26_f1,train_minutes,kaggle_public,kaggle_submission_id
+03-xlmr-large-626046ae0a7c-lr1e-05-fold0,FacebookAI/xlm-roberta-large,0,1e-05,0.89869359,0.93754703,0.91985203,0.89589905,0.81578947,233.3,,
+03-xlmr-large-626046ae0a7c-lr2e-05-fold0,FacebookAI/xlm-roberta-large,0,2e-05,0.90280007,0.94581839,0.91844417,0.89240506,0.82666667,221.6,,
+04-mdeberta-2b09eaff5a62-lr3e-05-fold0,microsoft/mdeberta-v3-base,0,3e-05,0.89537542,0.94328246,0.8923445,0.85022693,0.80519481,64.9,0.63609,59057837
+04-mdeberta-2b09eaff5a62-lr3e-05-fold1,microsoft/mdeberta-v3-base,1,3e-05,0.8995334,0.93164463,0.88862275,0.86666667,0.79487179,24.1,,
+04-mdeberta-2b09eaff5a62-lr3e-05-fold2,microsoft/mdeberta-v3-base,2,3e-05,0.89948974,0.94697773,0.88915956,0.86024845,0.77333333,41.5,,
+04-mdeberta-2b09eaff5a62-lr5e-05-fold0,microsoft/mdeberta-v3-base,0,5e-05,0.89030747,0.94046722,0.90538922,0.84977238,0.82666667,42.1,,
+05-mbert-81e05d78d61e-lr3e-05-fold0,google-bert/bert-base-multilingual-cased,0,3e-05,0.896742,0.94113208,0.90909091,0.86902928,0.81081081,49.6,,
+05-mbert-81e05d78d61e-lr5e-05-fold0,google-bert/bert-base-multilingual-cased,0,5e-05,0.89414375,0.94671202,0.8952381,0.87116564,0.82666667,96.3,0.63436,59057824
+05-mbert-81e05d78d61e-lr5e-05-fold1,google-bert/bert-base-multilingual-cased,1,5e-05,0.89174616,0.93934856,0.88066826,0.871875,0.80519481,69.7,,
+05-mbert-81e05d78d61e-lr5e-05-fold2,google-bert/bert-base-multilingual-cased,2,5e-05,0.90752351,0.94873159,0.88861689,0.86529319,0.69444444,24.3,,

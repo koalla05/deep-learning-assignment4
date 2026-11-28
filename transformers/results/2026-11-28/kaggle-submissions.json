@@ -1,0 +1,24 @@
+[
+  {
+    "model": "mBERT cased",
+    "source_run": "05-mbert-81e05d78d61e-lr5e-05-fold0",
+    "filename": "mbert_single_fold0_20261128.csv",
+    "sha256": "5e162ff071b0bf4497f8edfaee253694cc2e4c744b813e82af9f3c315b8817d3",
+    "message": "mBERT cased | single model, fold 0 | LR 5e-05 | 2+4 epochs",
+    "submission_id": "59057824",
+    "public_score": 0.63436,
+    "submitted_at": "2026-11-28 14:59:59.723000",
+    "status": "COMPLETE"
+  },
+  {
+    "model": "mDeBERTa v3 base",
+    "source_run": "04-mdeberta-2b09eaff5a62-lr3e-05-fold0",
+    "filename": "mdeberta_v3_base_single_fold0_20261128.csv",
+    "sha256": "2db3463824b7f70bd7170783680275738e64b7b02c9ff1633e627e14c620c361",
+    "message": "mDeBERTa v3 base | single model, fold 0 | LR 3e-05 | 2+4 epochs",
+    "submission_id": "59057837",
+    "public_score": 0.63609,
+    "submitted_at": "2026-11-28 15:00:10.723000",
+    "status": "COMPLETE"
+  }
+]
