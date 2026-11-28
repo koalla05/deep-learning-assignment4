@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "files": {
+    "config.json": "68890f0871d9104f28d88e509a10330fc91ad01a482ab4a4d48d4ce46045eb45",
+    "decoding.json": "f5b71360d5fd42d07b343243cd1330b135a8715b2c83c331bd330f8dc7da49f0",
+    "grad_flow.json": "b1dcb6beb48731b3418074bcc4d99a2a5083e22b6a1807b135878d32ee16e5a2",
+    "history.json": "f24c6a6f1697c1dc9133ce0f9738d991618226d57420a57ada548f0293d2b10b",
+    "metrics.json": "1a54f37b3d8c17c661b97b31b62543af9e77422bf0637e67dcf250a9283407cb",
+    "model/config.json": "832032b7f7e2cf32f8dbd3e56b196dd37563094f151f40319d93bffe8d82682a",
+    "model/model.safetensors": "05a285427214f1dc2a72c8c88dada638184cb5c82255b1da813d47490af785fd",
+    "model/tokenizer.json": "ec6cfd3f3b81bb12c74a1d5d22dde8bd91af1c8302fb13a7ccbc35f929b39a6a",
+    "model/tokenizer_config.json": "4fc60794a881af56b54427ef5b5ffdf53e86154cce68cd32b0374f9e26052429",
+    "probs.pkl": "aa2ed4f297b1e14549dae8681a5784556ff57874a5472798194157e341ab454d",
+    "provenance.json": "c6efe0f478f799c9b590c83bdf58ca1a4c2511e4a92e0ec5c7bfa816b0688653",
+    "rows.json": "d067cceef1c05052c7f269c2f3b6c489023b79e2fc6c4bc46a3223dd0c8bc507",
+    "submission.csv": "2db3463824b7f70bd7170783680275738e64b7b02c9ff1633e627e14c620c361",
+    "wandb.json": "59c2ba55a1188dd44d82ebb7863702d7de327826e93c0de065da077513858735"
+  }
+}
