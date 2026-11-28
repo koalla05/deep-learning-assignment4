@@ -19,9 +19,11 @@ Verify each copied file against its SHA-256 in the original completion manifest.
 lists large files deliberately omitted here; its presence does not make a Git snapshot loadable as a
 full model. Do not pass this snapshot directory to `run_or_load` or `predict_saved`.
 
-Keep model/tokenizer directories, `probs.pkl`, `rows.json`, `work/`, optimizer checkpoints, raw logs,
-source archives and W&B transaction directories on Drive. Probabilities and row identities are useful
-for later ensembling and must be preserved there, but they do not need to be committed to Git.
+Keep model/tokenizer directories, the full `probs.pkl` and `rows.json`, `work/`, optimizer checkpoints,
+raw logs, source archives and W&B transaction directories on Drive. For ensembling the existing test
+and gold posts, commit the compact `ensemble/` extracts described in the
+[dated results guide](2026-11-28/README.md). These retain target-post probabilities, text identities
+and token offsets without duplicating the large sentence-validation outputs.
 Do not copy OAuth tokens, API keys, `.netrc`, or credential files.
 
 For a completed notebook, its small LR comparison, selection and CV tables can also be committed.
