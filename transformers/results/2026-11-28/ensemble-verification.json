@@ -1,0 +1,66 @@
+{
+  "runs": [
+    {
+      "run": "03-xlmr-large-626046ae0a7c-lr1e-05-fold0",
+      "csv_rows_different_after_decoding_saved_float16": 0,
+      "posts": 477,
+      "gold_posts": 26
+    },
+    {
+      "run": "03-xlmr-large-626046ae0a7c-lr2e-05-fold0",
+      "csv_rows_different_after_decoding_saved_float16": 0,
+      "posts": 477,
+      "gold_posts": 26
+    },
+    {
+      "run": "04-mdeberta-2b09eaff5a62-lr3e-05-fold0",
+      "csv_rows_different_after_decoding_saved_float16": 0,
+      "posts": 477,
+      "gold_posts": 26
+    },
+    {
+      "run": "04-mdeberta-2b09eaff5a62-lr3e-05-fold1",
+      "csv_rows_different_after_decoding_saved_float16": 0,
+      "posts": 477,
+      "gold_posts": 26
+    },
+    {
+      "run": "04-mdeberta-2b09eaff5a62-lr3e-05-fold2",
+      "csv_rows_different_after_decoding_saved_float16": 0,
+      "posts": 477,
+      "gold_posts": 26
+    },
+    {
+      "run": "04-mdeberta-2b09eaff5a62-lr5e-05-fold0",
+      "csv_rows_different_after_decoding_saved_float16": 0,
+      "posts": 477,
+      "gold_posts": 26
+    },
+    {
+      "run": "05-mbert-81e05d78d61e-lr3e-05-fold0",
+      "csv_rows_different_after_decoding_saved_float16": 0,
+      "posts": 477,
+      "gold_posts": 26
+    },
+    {
+      "run": "05-mbert-81e05d78d61e-lr5e-05-fold0",
+      "csv_rows_different_after_decoding_saved_float16": 0,
+      "posts": 477,
+      "gold_posts": 26
+    },
+    {
+      "run": "05-mbert-81e05d78d61e-lr5e-05-fold1",
+      "csv_rows_different_after_decoding_saved_float16": 0,
+      "posts": 477,
+      "gold_posts": 26
+    },
+    {
+      "run": "05-mbert-81e05d78d61e-lr5e-05-fold2",
+      "csv_rows_different_after_decoding_saved_float16": 0,
+      "posts": 477,
+      "gold_posts": 26
+    }
+  ],
+  "extraction": "lossless from saved float16 probabilities",
+  "weights_downloaded": false
+}
