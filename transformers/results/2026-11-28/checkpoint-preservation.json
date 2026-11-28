@@ -1,0 +1,188 @@
+{
+  "checked_at": "2026-11-28T22:53:35.268231+00:00",
+  "destination": "/content/drive/MyDrive/dl-a4-ner-training-20261128/checkpoint-preservation/20261128T225335Z",
+  "final_models": [
+    {
+      "run": "03-xlmr-large-626046ae0a7c-lr1e-05-fold0",
+      "root": "active",
+      "weights": [
+        "/content/drive/MyDrive/dl-a4-ner-training-20261128/runs/03-xlmr-large-626046ae0a7c-lr1e-05-fold0/model/model.safetensors"
+      ],
+      "manifest": "/content/drive/MyDrive/dl-a4-ner-training-20261128/runs/03-xlmr-large-626046ae0a7c-lr1e-05-fold0/complete.json"
+    },
+    {
+      "run": "03-xlmr-large-626046ae0a7c-lr2e-05-fold0",
+      "root": "active",
+      "weights": [
+        "/content/drive/MyDrive/dl-a4-ner-training-20261128/runs/03-xlmr-large-626046ae0a7c-lr2e-05-fold0/model/model.safetensors"
+      ],
+      "manifest": "/content/drive/MyDrive/dl-a4-ner-training-20261128/runs/03-xlmr-large-626046ae0a7c-lr2e-05-fold0/complete.json"
+    },
+    {
+      "run": "04-mdeberta-2b09eaff5a62-lr3e-05-fold0",
+      "root": "active",
+      "weights": [
+        "/content/drive/MyDrive/dl-a4-ner-training-20261128/runs/04-mdeberta-2b09eaff5a62-lr3e-05-fold0/model/model.safetensors"
+      ],
+      "manifest": "/content/drive/MyDrive/dl-a4-ner-training-20261128/runs/04-mdeberta-2b09eaff5a62-lr3e-05-fold0/complete.json"
+    },
+    {
+      "run": "04-mdeberta-2b09eaff5a62-lr3e-05-fold1",
+      "root": "active",
+      "weights": [
+        "/content/drive/MyDrive/dl-a4-ner-training-20261128/runs/04-mdeberta-2b09eaff5a62-lr3e-05-fold1/model/model.safetensors"
+      ],
+      "manifest": "/content/drive/MyDrive/dl-a4-ner-training-20261128/runs/04-mdeberta-2b09eaff5a62-lr3e-05-fold1/complete.json"
+    },
+    {
+      "run": "04-mdeberta-2b09eaff5a62-lr3e-05-fold2",
+      "root": "active",
+      "weights": [
+        "/content/drive/MyDrive/dl-a4-ner-training-20261128/runs/04-mdeberta-2b09eaff5a62-lr3e-05-fold2/model/model.safetensors"
+      ],
+      "manifest": "/content/drive/MyDrive/dl-a4-ner-training-20261128/runs/04-mdeberta-2b09eaff5a62-lr3e-05-fold2/complete.json"
+    },
+    {
+      "run": "04-mdeberta-2b09eaff5a62-lr5e-05-fold0",
+      "root": "active",
+      "weights": [
+        "/content/drive/MyDrive/dl-a4-ner-training-20261128/runs/04-mdeberta-2b09eaff5a62-lr5e-05-fold0/model/model.safetensors"
+      ],
+      "manifest": "/content/drive/MyDrive/dl-a4-ner-training-20261128/runs/04-mdeberta-2b09eaff5a62-lr5e-05-fold0/complete.json"
+    },
+    {
+      "run": "04-mdeberta-2b09eaff5a62-lr3e-05-fold0",
+      "root": "immutable-backup",
+      "weights": [
+        "/content/drive/MyDrive/dl-a4-ner-migrated-20261128/runs/04-mdeberta-2b09eaff5a62-lr3e-05-fold0/model/model.safetensors"
+      ],
+      "manifest": "/content/drive/MyDrive/dl-a4-ner-migrated-20261128/runs/04-mdeberta-2b09eaff5a62-lr3e-05-fold0/complete.json"
+    },
+    {
+      "run": "04-mdeberta-2b09eaff5a62-lr5e-05-fold0",
+      "root": "immutable-backup",
+      "weights": [
+        "/content/drive/MyDrive/dl-a4-ner-migrated-20261128/runs/04-mdeberta-2b09eaff5a62-lr5e-05-fold0/model/model.safetensors"
+      ],
+      "manifest": "/content/drive/MyDrive/dl-a4-ner-migrated-20261128/runs/04-mdeberta-2b09eaff5a62-lr5e-05-fold0/complete.json"
+    },
+    {
+      "run": "05-mbert-81e05d78d61e-lr3e-05-fold0",
+      "root": "immutable-backup",
+      "weights": [
+        "/content/drive/MyDrive/dl-a4-ner-migrated-20261128/runs/05-mbert-81e05d78d61e-lr3e-05-fold0/model/model.safetensors"
+      ],
+      "manifest": "/content/drive/MyDrive/dl-a4-ner-migrated-20261128/runs/05-mbert-81e05d78d61e-lr3e-05-fold0/complete.json"
+    },
+    {
+      "run": "05-mbert-81e05d78d61e-lr5e-05-fold0",
+      "root": "immutable-backup",
+      "weights": [
+        "/content/drive/MyDrive/dl-a4-ner-migrated-20261128/runs/05-mbert-81e05d78d61e-lr5e-05-fold0/model/model.safetensors"
+      ],
+      "manifest": "/content/drive/MyDrive/dl-a4-ner-migrated-20261128/runs/05-mbert-81e05d78d61e-lr5e-05-fold0/complete.json"
+    },
+    {
+      "run": "05-mbert-81e05d78d61e-lr5e-05-fold1",
+      "root": "immutable-backup",
+      "weights": [
+        "/content/drive/MyDrive/dl-a4-ner-migrated-20261128/runs/05-mbert-81e05d78d61e-lr5e-05-fold1/model/model.safetensors"
+      ],
+      "manifest": "/content/drive/MyDrive/dl-a4-ner-migrated-20261128/runs/05-mbert-81e05d78d61e-lr5e-05-fold1/complete.json"
+    },
+    {
+      "run": "05-mbert-81e05d78d61e-lr5e-05-fold2",
+      "root": "immutable-backup",
+      "weights": [
+        "/content/drive/MyDrive/dl-a4-ner-migrated-20261128/runs/05-mbert-81e05d78d61e-lr5e-05-fold2/model/model.safetensors"
+      ],
+      "manifest": "/content/drive/MyDrive/dl-a4-ner-migrated-20261128/runs/05-mbert-81e05d78d61e-lr5e-05-fold2/complete.json"
+    }
+  ],
+  "intermediates": [
+    {
+      "run": "03-xlmr-large-626046ae0a7c-lr1e-05-fold1",
+      "root": "active",
+      "stage": "stage-1",
+      "source": "/content/drive/MyDrive/dl-a4-ner-training-20261128/runs/03-xlmr-large-626046ae0a7c-lr1e-05-fold1/work/stage-1/checkpoints/checkpoint-1250",
+      "weights": [
+        "model.safetensors"
+      ],
+      "epoch": 0.9465663306356193,
+      "global_step": 1250,
+      "weight_bytes": 2235424100
+    },
+    {
+      "run": "03-xlmr-large-626046ae0a7c-lr1e-05-fold1",
+      "root": "active",
+      "stage": "stage-1",
+      "source": "/content/drive/MyDrive/dl-a4-ner-training-20261128/runs/03-xlmr-large-626046ae0a7c-lr1e-05-fold1/work/stage-1/checkpoints/checkpoint-1500",
+      "weights": [
+        "model.safetensors"
+      ],
+      "epoch": 1.1355482985470207,
+      "global_step": 1500,
+      "weight_bytes": 2235424100
+    },
+    {
+      "run": "04-mdeberta-2b09eaff5a62-lr3e-05-fold1",
+      "root": "immutable-backup",
+      "stage": "stage-1",
+      "source": "/content/drive/MyDrive/dl-a4-ner-migrated-20261128/runs/04-mdeberta-2b09eaff5a62-lr3e-05-fold1/work/stage-1/checkpoints/checkpoint-1750",
+      "weights": [
+        "model.safetensors"
+      ],
+      "epoch": 1.3247539742619228,
+      "global_step": 1750,
+      "weight_bytes": 1112908700
+    },
+    {
+      "run": "04-mdeberta-2b09eaff5a62-lr3e-05-fold1",
+      "root": "immutable-backup",
+      "stage": "stage-1",
+      "source": "/content/drive/MyDrive/dl-a4-ner-migrated-20261128/runs/04-mdeberta-2b09eaff5a62-lr3e-05-fold1/work/stage-1/checkpoints/checkpoint-2000",
+      "weights": [
+        "model.safetensors"
+      ],
+      "epoch": 1.5140045420136259,
+      "global_step": 2000,
+      "weight_bytes": 1112908700
+    }
+  ],
+  "preserved": [
+    {
+      "run": "03-xlmr-large-626046ae0a7c-lr1e-05-fold1",
+      "root": "active",
+      "stage": "stage-1",
+      "source": "/content/drive/MyDrive/dl-a4-ner-training-20261128/runs/03-xlmr-large-626046ae0a7c-lr1e-05-fold1/work/stage-1/checkpoints/checkpoint-1500",
+      "weights": [
+        "model.safetensors"
+      ],
+      "epoch": 1.1355482985470207,
+      "global_step": 1500,
+      "weight_bytes": 2235424100,
+      "destination": "/content/drive/MyDrive/dl-a4-ner-training-20261128/checkpoint-preservation/20261128T225335Z/03-xlmr-large-626046ae0a7c-lr1e-05-fold1/stage-1/checkpoint-1500",
+      "preserved_at": "2026-11-28T22:54:37.129404+00:00",
+      "purpose": "intermediate model selection and inference; optimizer/RNG state omitted",
+      "verification": "all copied files match source manifest and destination read-back SHA-256"
+    },
+    {
+      "run": "03-xlmr-large-626046ae0a7c-lr1e-05-fold1",
+      "root": "active",
+      "stage": "stage-1",
+      "source": "/content/drive/MyDrive/dl-a4-ner-training-20261128/runs/03-xlmr-large-626046ae0a7c-lr1e-05-fold1/work/stage-1/checkpoints/checkpoint-1250",
+      "weights": [
+        "model.safetensors"
+      ],
+      "epoch": 0.9465663306356193,
+      "global_step": 1250,
+      "weight_bytes": 2235424100,
+      "destination": "/content/drive/MyDrive/dl-a4-ner-training-20261128/checkpoint-preservation/20261128T225335Z/03-xlmr-large-626046ae0a7c-lr1e-05-fold1/stage-1/checkpoint-1250",
+      "preserved_at": "2026-11-28T22:55:37.082035+00:00",
+      "purpose": "intermediate model selection and inference; optimizer/RNG state omitted",
+      "verification": "all copied files match source manifest and destination read-back SHA-256"
+    }
+  ],
+  "errors": [],
+  "finished_at": "2026-11-28T22:55:37.113745+00:00"
+}

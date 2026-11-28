@@ -4,6 +4,31 @@
 scores have separate columns from local teacher-label scores. `STATUS.md` records the unfinished
 queue at collection time; it is not a live training monitor.
 
+## Preserved intermediate weights
+
+At 22:53–22:56 UTC on 28 November, the active XLM-R fold-1 sentence-stage checkpoints at steps
+**1,250** (epoch 0.947) and **1,500** (epoch 1.136) were copied outside the training directory's
+checkpoint rotation. Their weights and JSON/tokenizer companions match the original completion
+manifests and passed destination read-back SHA-256 verification. They occupy approximately 4.2 GiB
+on Drive; no weights were downloaded to the laptop or committed to Git.
+
+The copies are under
+`MyDrive/dl-a4-ner-training-20261128/checkpoint-preservation/20261128T225335Z/`.
+The immutable migration backup already retains mDeBERTa fold-1 sentence-stage checkpoints 1,750
+and 2,000. The inventory also found final weights for ten distinct completed runs across the two
+Drive roots; two completed runs exist in both roots.
+
+See [checkpoint-preservation.json](checkpoint-preservation.json) for exact source/destination paths,
+epochs and verification records. The new copies preserve models for evaluation/inference; optimizer
+and RNG state were deliberately omitted. Original recovery checkpoints were left unchanged.
+Run settings and provenance remain in the source run's `config.json` and `provenance.json`.
+
+These are **sentence-stage** alternatives, not the synthetic-epoch-3 weights associated with the
+earlier XLM-R validation peak. No verified intermediate synthetic-stage weights remained in the
+completed trials' work directories. The copied models have not been evaluated or selected as replacements.
+A separate file-only helper performed the copies and was shut down afterwards. The training kernel
+remained busy, and its log was one second old at the final health check.
+
 Each run has one directory:
 
 ```text
