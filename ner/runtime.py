@@ -4,7 +4,7 @@ from contextlib import nullcontext
 
 import torch
 
-from transformers import AutoModelForTokenClassification, AutoTokenizer
+from transformers import AutoConfig, AutoModelForTokenClassification, AutoTokenizer
 
 from .encoding import LABEL2ID, LABELS
 
@@ -30,10 +30,46 @@ def autocast(device, precision):
     return torch.autocast("cuda", dtype=torch.bfloat16 if precision == "bf16" else torch.float16)
 
 
+def pretrained_label_rows(config):
+    """Rows of an existing NER head that already predict our labels, else None.
+
+    A plain encoder has generic LABEL_k names, so it keeps a freshly initialised head.
+    """
+    source = {str(name).upper(): int(i) for name, i in (config.label2id or {}).items()}
+    if not all(label in source for label in LABELS):
+        return None
+    return [source[label] for label in LABELS]
+
+
+def keep_head_rows(model, rows):
+    """Shrink a token-classification head to `rows`, keeping their trained weights."""
+    old = model.classifier
+    if not isinstance(old, torch.nn.Linear):
+        raise TypeError(f"cannot reuse a {type(old).__name__} classification head")
+    new = torch.nn.Linear(old.in_features, len(rows), bias=old.bias is not None)
+    index = torch.tensor(rows)
+    with torch.no_grad():
+        new.weight.copy_(old.weight[index])
+        if old.bias is not None:
+            new.bias.copy_(old.bias[index])
+    model.classifier = new.to(old.weight.device, old.weight.dtype)
+    model.num_labels = len(rows)
+    model.config.id2label = dict(enumerate(LABELS))
+    model.config.label2id = dict(LABEL2ID)
+    return model
+
+
 def load_initial_model(cfg):
     tokenizer = AutoTokenizer.from_pretrained(cfg.model, revision=cfg.revision, use_fast=True)
     if not tokenizer.is_fast:
         raise ValueError("NER requires a fast tokenizer with character offsets")
+    rows = pretrained_label_rows(AutoConfig.from_pretrained(cfg.model, revision=cfg.revision))
+    if rows is not None:
+        # A checkpoint already fine-tuned for NER (e.g. with PER/ORG/MISC too): keep its LOC rows.
+        model = AutoModelForTokenClassification.from_pretrained(
+            cfg.model, revision=cfg.revision, dtype=torch.float32
+        )
+        return keep_head_rows(model, rows), tokenizer
     model = AutoModelForTokenClassification.from_pretrained(
         cfg.model,
         revision=cfg.revision,

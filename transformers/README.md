@@ -12,6 +12,16 @@ Completed runs' small, checksum-verified exports are in [results/](results/READM
 [solo Kaggle results](KAGGLE_RESULTS_2026-11-28.md) record actual public leaderboard scores.
 Weights and recovery checkpoints remain on Drive; the results guide explains what to copy into Git.
 
+## 07: XLM-R base pre-trained for Ukrainian NER
+
+[`07_xlmr_uk_ner.ipynb`](07_xlmr_uk_ner.ipynb) trains
+[`EvanD/xlm-roberta-base-ukrainian-ner-ukrner`](https://huggingface.co/EvanD/xlm-roberta-base-ukrainian-ner-ukrner)
+with the shared recipe (lr 2e-5 vs 3e-5, then folds 1-2 and the fold ensemble). Its 9-label head
+(PER/ORG/LOC/MISC) is cut down to its trained `O`/`B-LOC`/`I-LOC` rows by `ner.runtime.load_initial_model`;
+plain encoders are unaffected. The notebook clones GitHub and adds the unpushed commits from a git bundle on Drive
+(`MyDrive/dl-a4-ner/xlmr-uk-ner/repo.bundle`) at a pinned commit, so it does not need the branch on
+GitHub.
+
 ## Start a run
 
 ### Resume the rescued experiment

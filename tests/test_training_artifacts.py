@@ -238,6 +238,32 @@ class LocalTrainingTests(unittest.TestCase):
             {torch.float32},
         )
 
+    def test_ner_checkpoint_keeps_its_trained_location_rows(self):
+        # e.g. a Ukrainian NER model with PER/ORG/MISC: reuse O/B-LOC/I-LOC instead of a size mismatch.
+        source = ["B-LOC", "B-PER", "I-LOC", "I-PER", "O"]
+        checkpoint = BertForTokenClassification.from_pretrained(
+            self.model_dir,
+            num_labels=len(source),
+            id2label=dict(enumerate(source)),
+            label2id={label: i for i, label in enumerate(source)},
+            ignore_mismatched_sizes=True,
+        )
+        checkpoint.save_pretrained(self.model_dir)
+
+        model, tokenizer = load_initial_model(self.cfg)
+        rows = [source.index(label) for label in ("O", "B-LOC", "I-LOC")]
+        torch.testing.assert_close(model.classifier.weight, checkpoint.classifier.weight[rows])
+        torch.testing.assert_close(model.classifier.bias, checkpoint.classifier.bias[rows])
+        self.assertEqual(model.config.id2label, {0: "O", 1: "B-LOC", 2: "I-LOC"})
+        inputs = tokenizer("У Києві дощ", return_tensors="pt")
+        output = model(**inputs, labels=torch.zeros_like(inputs["input_ids"]))
+        self.assertEqual(output.logits.shape[-1], 3)
+
+        # The saved run reloads as an ordinary three-label model.
+        model.save_pretrained(self.model_dir)
+        reloaded = BertForTokenClassification.from_pretrained(self.model_dir)
+        torch.testing.assert_close(reloaded.classifier.weight, model.classifier.weight)
+
     def test_amp_overflow_does_not_break_checkpoint_history(self):
         model = BertForTokenClassification.from_pretrained(self.model_dir)
         for parameter in model.parameters():
