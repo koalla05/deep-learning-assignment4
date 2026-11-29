@@ -10,7 +10,8 @@ learning rates before training the remaining folds.
 
 [`07_cv3_submissions.ipynb`](07_cv3_submissions.ipynb) prepares a fixed equal-weight
 three-fold submission from local probability snapshots. Select `mbert` or `mdeberta`
-for CV3, or `xlmr3` for our three-run XLM-R average.
+for CV3. The shared `prepare("xlmr3", snapshot_root, output_root)` entry point
+produces our three-run XLM-R average; see the example in [submissions/](../submissions/README.md).
 `xlmr` requires all three selected-LR folds and remains unavailable because fold 2
 did not finish. The notebook defaults to prepare-only and has
 separate explicit Kaggle upload/status switches. Shared integrity/averaging logic is
