@@ -3,6 +3,10 @@
 Transformer encoders for the KSE location extraction competition: find the places mentioned in Ukrainian
 and Russian Telegram posts. It's the same task as in Assignment 3.
 
+The [repository structure plan](docs/REPOSITORY_STRUCTURE_PLAN.md) proposes clearer navigation,
+results and artifact locations, and records readiness for the mBERT/mDeBERTa three-fold submissions.
+It does not move existing files or change the recovery-sensitive training paths.
+
 ## EDA and metric analysis
 
 Most of the EDA is in the Assignment 3 report, so here we only repeat what matters for this part. The new
@@ -189,6 +193,7 @@ records the original findings and implementation status. Full-sized runs still n
 | [`02_optimization`](transformers/02_optimization.ipynb) | learning rate, schedules, AdamW / Adafactor / SGD, layer-wise lr decay, label smoothing, frozen embeddings, first-sub-token labels, window length, batch, epochs |
 | [`03_xlmr_large`](transformers/03_xlmr_large.ipynb), [`04_mdeberta`](transformers/04_mdeberta.ipynb), [`05_mbert`](transformers/05_mbert.ipynb) | each encoder with the best recipe: lr check, 3-fold CV, fold ensemble |
 | [`06_postprocessing`](transformers/06_postprocessing.ipynb) | threshold and entity merging on saved probabilities |
+| [`07_cv3_submissions`](transformers/07_cv3_submissions.ipynb) | verified equal-weight fold averages; prepare-only by default, explicit Kaggle upload |
 
 How it works:
 
@@ -211,3 +216,22 @@ How it works:
 - **Colab.** Notebooks 03–05 fetch a selected repository revision, connect Drive and W&B, preserve
   weights and inference bundles, and resume verified recovery checkpoints. `NER_SMOKE=1` uses separate
   Drive folders. A full-window GPU memory preflight still runs before the reduced smoke experiments.
+
+## Submission results - 29 November 2026
+
+Actual Kaggle public F1, compared with the completed single-fold XLM-R large prediction:
+
+| Model | Prediction | Public F1 | Difference vs XLM-R | Submission |
+| --- | --- | ---: | ---: | --- |
+| XLM-R large | Single checkpoint, fold 0 | **0.65568** | — | 59106075 |
+| mBERT cased | Equal-weight probability average, folds 0/1/2 | **0.65367** | −0.00201 | 59108413 |
+| mDeBERTa v3 base | Equal-weight probability average, folds 0/1/2 | **0.62908** | −0.02660 | 59108416 |
+
+mBERT averaging improved on its own single-fold result (0.63436) by **0.01931**, nearly
+matching XLM-R. mDeBERTa averaging fell **0.00701** below its single-fold result (0.63609).
+Single-fold XLM-R remains best; these leaderboard differences do not establish statistical
+significance. The ensembles combine folds within each model, not different model families.
+
+We reused saved probabilities, averaged equally and decoded once without tuning or retraining.
+Both submissions completed; [receipts, metrics and prediction checksums](transformers/results/2026-11-29/README.md)
+are preserved. XLM-R's incomplete fold 2 was not resumed or used in an ensemble.
