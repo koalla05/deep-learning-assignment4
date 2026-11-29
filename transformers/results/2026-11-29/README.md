@@ -15,6 +15,24 @@ membership were adjusted after observing these results.
 
 ## Provenance and reproduction
 
+### Approved three-family character blend
+
+On 29 November at 18:25 local, the explicitly approved `blend3fix_char` candidate
+was uploaded exactly once through `ensembling.kaggle.submit`, then refreshed to
+completed status.
+
+| Candidate | Submission ID | Public F1 | Delta vs XLM-R avg3 (0.65960) |
+| --- | --- | ---: | ---: |
+| `blend3fix_char` | 59112545 | 0.64856 | -0.01104 |
+
+The fixed equal-weight members are XLM-R avg3, mBERT CV3 and mDeBERTa CV3;
+decoding uses threshold `0.5`, token aggregation and BIO merging.
+The verified 477-row CSV SHA-256 is
+`5fddf6fea19335111f8d3ce474d1f1c34ab1fc9370e3e01d3ddd34d13532fe95`.
+Its candidate and durable receipt remain under
+`transformers/artifacts/cv3-submissions/blend3fix_char/`.
+Three submissions remain after this upload; XLM-R avg3 remains best.
+
 The [summary](summary.csv) and `ensembles/<model>-cv3/` preserve each CSV,
 actual Kaggle receipt, metrics and original candidate manifest. The source members are:
 
@@ -45,6 +63,7 @@ directories are compact evidence, not complete candidate directories:
 `candidate.json` references the original filenames and omitted `averaged.npz`.
 No model weights were downloaded and no training sources were changed.
 
-XLM-R CV3 remains unavailable: its completed fold-1 snapshot has not been copied
-locally, and fold 2 is incomplete. The notebook rejects missing members instead
-of submitting a partial average.
+XLM-R CV3 remains unavailable: its completed fold-1 snapshot is now local and
+verified, but fold 2 is incomplete. The notebook rejects missing members instead
+of submitting a partial average. See the [current Copilot handoff](../../../docs/COPILOT_HANDOFF.md)
+and [recovery preparation](../../recovery/README.md).

@@ -4,6 +4,12 @@
 scores have separate columns from local teacher-label scores. `STATUS.md` records the unfinished
 queue at collection time; it is not a live training monitor.
 
+29 November retrieval update: selected XLM-R **fold1** now has a verified compact
+snapshot alongside fold0. Its 477 predictions and Half-A/B/Gold26 metrics reproduce
+exactly; fold2 still has no final snapshot. See the
+[retrieval and continuation preparation](../../recovery/README.md) and
+[fresh verification evidence](../2026-11-29/recovery/fold1-verification.json).
+
 ## Preserved intermediate weights
 
 At 22:53–22:56 UTC on 28 November, the active XLM-R fold-1 sentence-stage checkpoints at steps
@@ -66,6 +72,8 @@ Drive files; `probabilities_sha256` verifies the extracted NPZ. Source file hash
 before extraction, and every saved array passed an exact round-trip comparison.
 `ensemble-verification.json` records the subsequent checks for all ten runs: the extracted probabilities
 reproduce every location list in each run's original 477-row submission CSV, with zero differing rows.
+The later fold1 addition has its own verification record linked above; it was not
+part of that original ten-run report.
 
 Load a post's token probabilities without unpickling anything:
 
