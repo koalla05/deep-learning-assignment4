@@ -1,0 +1,79 @@
+{
+  "format_version": 1,
+  "model_key": "mdeberta",
+  "model": "microsoft/mdeberta-v3-base",
+  "members": [
+    {
+      "run": "04-mdeberta-2b09eaff5a62-lr3e-05-fold0",
+      "metadata_sha256": "c07b58a9c97d051477ffdd73f429ee8fb10200c743914d02c819ee2bc1df593f",
+      "manifest_sha256": "1973bff5173169862ddf23dd6fcc74f2ffcd5034204f659450b80b75cd7ff5d5",
+      "probabilities_sha256": "9815b4c0de74a14f758ecca5b5a4b21c5d8fb499ca4764643e320e4a5db75f1a",
+      "source_sha256": {
+        "probs.pkl": "aa2ed4f297b1e14549dae8681a5784556ff57874a5472798194157e341ab454d",
+        "rows.json": "d067cceef1c05052c7f269c2f3b6c489023b79e2fc6c4bc46a3223dd0c8bc507",
+        "decoding.json": "f5b71360d5fd42d07b343243cd1330b135a8715b2c83c331bd330f8dc7da49f0",
+        "config.json": "68890f0871d9104f28d88e509a10330fc91ad01a482ab4a4d48d4ce46045eb45"
+      }
+    },
+    {
+      "run": "04-mdeberta-2b09eaff5a62-lr3e-05-fold1",
+      "metadata_sha256": "aa383fd5abd13a7232adc5a21f5ab7029ce17d8b8acfe35cfc1082c3fa21a894",
+      "manifest_sha256": "3ea50d208dc2d7eb990c9762b965c9be631c26f80306aa8175b943ac5c2750c5",
+      "probabilities_sha256": "97b87e200caa6f8a1aca18cde8ba883efd3419e4be1587151b111f5a994adad7",
+      "source_sha256": {
+        "probs.pkl": "e7c5f6cb6df8cfcd1a9f2c8291ab0f718ce3748491897c5a222b0721d49d2052",
+        "rows.json": "770f803c54ca13c04e36f2011a4bc052ff40a82c7d3a30f91d84a6d248afe29f",
+        "decoding.json": "f5b71360d5fd42d07b343243cd1330b135a8715b2c83c331bd330f8dc7da49f0",
+        "config.json": "010f995786b758788a6b629a389df946a05299d2eeede5e58372050f8d3f4d2c"
+      }
+    },
+    {
+      "run": "04-mdeberta-2b09eaff5a62-lr3e-05-fold2",
+      "metadata_sha256": "02108f2784b8f251a335c7f8bf1472f8cd7e3aa48a2c6d7096bc732ca003dca4",
+      "manifest_sha256": "46f7fd9c3362b988918b81abe78d3fb00a51620d1ab324d522889b4972ffa95b",
+      "probabilities_sha256": "48b67854c4ab838516172add82def7470a566a9c57c6f1f8ebe430ae9792c97f",
+      "source_sha256": {
+        "probs.pkl": "99a23f34564618c86ca89d3f25e21721a974fb2d511cb8f5273adb316f9d0c9a",
+        "rows.json": "334a7a1847dae797a2e952ae9d33d14d0c3861a8ac530435e7c325ed0627c429",
+        "decoding.json": "f5b71360d5fd42d07b343243cd1330b135a8715b2c83c331bd330f8dc7da49f0",
+        "config.json": "e5b30ce186a6397add12b271fac6fd549e1cfa8302d447781b0e8c36a68a058c"
+      }
+    }
+  ],
+  "weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "decoding": {
+    "threshold": 0.5,
+    "aggregation": "token",
+    "merge": "bio"
+  },
+  "metrics": {
+    "half_A": {
+      "f1": 0.904474,
+      "precision": 0.88,
+      "recall": 0.9303
+    },
+    "half_B": {
+      "f1": 0.86461538,
+      "precision": 0.8363,
+      "recall": 0.8949
+    },
+    "gold26": {
+      "f1": 0.81578947,
+      "precision": 0.7045,
+      "recall": 0.9688
+    }
+  },
+  "rows": 477,
+  "csv_filename": "mdeberta_cv3_0c5b1d2f2d15.csv",
+  "csv_sha256": "0c5b1d2f2d157dbf657ee34a1a8f348365e1c7d63319ff19987ed1d3277ac5e3",
+  "files": {
+    "averaged.npz": "f76e7a51ad14ab5b5fcac123ee2b8af6ed53d3b9ebbcdc049b31baa8fe3c51e1",
+    "mdeberta_cv3_0c5b1d2f2d15.csv": "0c5b1d2f2d157dbf657ee34a1a8f348365e1c7d63319ff19987ed1d3277ac5e3",
+    "metrics.json": "2d183404f4eb4d3625fecac4fc9ce4b0ed75c97f2c35e0b0bda932f2e203e122",
+    "official.csv": "8f907577e74dd250659615e384969eb8f3cb7d30545ce268e9a97a6db3990fc2"
+  }
+}

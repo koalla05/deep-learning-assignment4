@@ -3,6 +3,9 @@
 These directories hold small, reviewable exports from completed training runs. They are evidence for
 the reported results, not complete inference bundles. Weights and recovery state remain on Drive.
 
+The latest [CV3 submission results](2026-11-29/README.md) include actual Kaggle
+receipts, prediction hashes and comparisons with the earlier solo checkpoints.
+
 ## What to bring from Drive
 
 For each **completed** run, copy these files from `runs/<run-name>/` to

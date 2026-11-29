@@ -1,5 +1,31 @@
 # Solo Transformer submissions — 28 November 2026
 
+## CV3 addition - 29 November 2026
+
+The [fixed three-fold results](results/2026-11-29/README.md) are now submitted
+separately from the solo checkpoints. mBERT CV3 scored **0.65367** (59108413),
+up **0.01931** from its solo result. mDeBERTa CV3 scored **0.62908** (59108416),
+down **0.00701**. Both completed; receipts and prediction checksums are preserved.
+Solo XLM-R remains highest at **0.65568**. No post-result tuning was performed.
+
+## XLM-R addition — 29 November 2026
+
+The completed XLM-R large fold-0 checkpoint was submitted without resuming fold 2:
+`03-xlmr-large-626046ae0a7c-lr1e-05-fold0`, LR `1e-5`, two sentence epochs plus four
+synthetic epochs. Submission **59106075** completed with public F1 **0.65568**, compared with
+**0.63609** for mDeBERTa and **0.63436** for mBERT. This is a single-checkpoint submission,
+not an ensemble; the leaderboard comparison does not establish statistical significance.
+
+The unchanged CSV matched its source manifest, contained all 477 official IDs in order, and
+contained only exact-substring location predictions. Its SHA-256 is
+`083fb5c665ff72c987942a8eca7191e1af4af5b63808756001ebbf876184e84d`.
+The [score record](results/2026-11-28/runs/03-xlmr-large-626046ae0a7c-lr1e-05-fold0/kaggle/59106075-public.json)
+and summary table preserve the result. The upload file, verification and CLI receipt are local in
+the ignored `transformers/artifacts/kaggle-submissions-20261129/` directory; no new Drive copy
+was made during submission.
+
+## Earlier submissions — 28 November 2026
+
 Both submissions completed successfully in
 [KSE UA Location Extraction 2026](https://www.kaggle.com/competitions/kse-ua-location-extraction-2026/submissions).
 Each uses predictions from one fine-tuned checkpoint. No fold averaging or model ensemble was submitted.

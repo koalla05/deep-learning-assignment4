@@ -1,0 +1,11 @@
+{
+  "candidate_id": "d578727256e94c6136748286fefbf10b5742ea45972fb229065925114b79bc0e",
+  "competition": "kse-ua-location-extraction-2026",
+  "date": "2026-11-29 14:42:51.850000",
+  "description": "mdeberta CV3 sha256=0c5b1d2f2d157dbf657ee34a1a8f348365e1c7d63319ff19987ed1d3277ac5e3 candidate=d578727256e94c6136748286fefbf10b5742ea45972fb229065925114b79bc0e",
+  "fileName": "mdeberta_cv3_0c5b1d2f2d15.csv",
+  "publicScore": "0.62908",
+  "ref": "59108416",
+  "sha256": "0c5b1d2f2d157dbf657ee34a1a8f348365e1c7d63319ff19987ed1d3277ac5e3",
+  "status": "complete"
+}
