@@ -191,7 +191,7 @@ def build(batch, apply_revision=False, apply_editorial=False):
                 "generator_version": config["generator"],
                 "reasoning_effort": config["reasoning_effort"],
                 "seed": config["seed"],
-                "seed_note": "Seed governs manifests, not subagent sampling.",
+                "seed_note": "Seed governs manifests, not generator sampling.",
                 "review_status": "pending",
                 "reviewer": "",
                 "review_notes": "",
@@ -292,10 +292,10 @@ def render_review(batch, records):
             [
                 f"## {r['candidate_id']} · {r['language']} · {r['genre']}\n",
                 f"{len(r['text'])} characters · {len(r['loc_markers'])} occurrences · "
-                f"agent review: {r['agent_review_status']}\n",
+                f"draft review: {r['agent_review_status']}\n",
                 "".join(chunks) + "\n",
                 f"Locations: `{json.dumps(r['locations'], ensure_ascii=False)}`\n",
-                f"Agent notes: {r['agent_review_notes'] or 'Awaiting parent-agent review.'}\n",
+                f"Review notes: {r['agent_review_notes'] or 'Awaiting draft review.'}\n",
                 "Human decision: pending.\n",
             ]
         )
