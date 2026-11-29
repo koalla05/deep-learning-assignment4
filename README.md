@@ -235,3 +235,66 @@ significance. The ensembles combine folds within each model, not different model
 We reused saved probabilities, averaged equally and decoded once without tuning or retraining.
 Both submissions completed; [receipts, metrics and prediction checksums](transformers/results/2026-11-29/README.md)
 are preserved. XLM-R's incomplete fold 2 was not resumed or used in an ensemble.
+Later combinations and decoding fixes improved on these results; see [Ensembles](#ensembles).
+
+## Ensembles
+
+An ensemble combines predictions from several trained models. All ensembles here reuse saved
+per-token probabilities (scores for pieces of words); there was **no new training**. Each submission
+was decoded once into place names with pre-chosen settings, without leaderboard tuning except for
+one threshold probe. All scores below are **competition public F1**.
+
+| Submission | Public F1 | Submission ID | What it is |
+| --- | ---: | --- | --- |
+| XLM-R large, single fold 0 | **0.65568** | 59106075 | The single-model baseline. |
+| XLM-R avg3 | **0.65960** | 59110528 | Equal-weight average of three XLM-R runs. |
+| avg3, threshold 0.6 probe | **0.65950** | 59112770 | Same average, requiring a higher score to predict a place. |
+| Three-family character blend (`blend3fix`) | **0.64856** | 59112545 | Equal weights for XLM-R avg3, mBERT CV3 and mDeBERTa CV3. |
+| avg3 + whole-word snap (`avg3snap`) | **0.66767** | 59114543 | Expands avg3's predicted fragments to complete words. |
+| XLM-R 0.75 + mBERT 0.25 + snap (`xlmr75mbert25`) | **0.66768** | 59116040 | Character blend of XLM-R avg3 and mBERT CV3, then whole-word snap. |
+
+The earlier three-fold averages were mBERT CV3 **0.65367** and mDeBERTa CV3 **0.62908**
+(see the previous section).
+
+**Same-model average.** avg3 combines learning rate 1e-5, folds 0 and 1, with learning rate
+2e-5, fold 0. All three use the same tokenizer, so their probabilities are averaged piece by piece.
+The threshold 0.6 probe predicted fewer places (**702 vs 717**) but left F1 almost unchanged:
+the threshold was not a useful lever here.
+
+**Different-model blend.** Different tokenizers split words differently, so we spread the scores
+onto characters, average them, and read them back onto XLM-R's pieces. The equal three-family blend
+lost **0.01104** versus avg3: the weaker families added their own errors.
+
+Its first attempt used a "mean per word" rule and was **never submitted**. That rule grouped
+«Києві» with its attached comma: scores of 0.998 and 0.000 averaged to 0.499, dropping a real place
+at the 0.5 threshold. Switching to a decision for each piece fixed that decoding error.
+
+**Whole-word snap.** With per-piece decisions, one part of a word can pass the 0.5 threshold
+while the rest does not. We saw fragments like «нецьк» from «Донецьк», «Чер» from «Черехінській»,
+and «Протасового Я». Snap expands every predicted span to full word boundaries, including letters,
+digits, apostrophes and in-word hyphens, then merges overlaps. It changed **16 posts** and gave
+the biggest single gain: **+0.00807** (about **+0.0081**) over avg3.
+
+The 75% XLM-R / 25% mBERT blend with snap changed **15 posts** compared with avg3snap.
+It scored highest, but only by **0.00001**: effectively a tie, with gains and losses cancelling out.
+
+### What we learned
+
+- Averaging more runs of the strongest model helped.
+- Mixing in weaker model families did not give a meaningful improvement.
+- Fixing how predictions become place names, especially word snapping, gave the largest gain.
+- The threshold probe was flat; raising it did not improve the public score.
+- Gold26 is only 26 hand-labelled posts, and its conventions do not transfer to the public set.
+  A teammate's removal of «Україна» improved Gold26 but lowered public F1 by about **0.02**,
+  so we did not tune on it.
+
+We also rejected the Assignment 3 RNNs (best public F1 about **0.595**) and resuming XLM-R's
+incomplete fold 2 (another **2–3 hours of GPU time**); neither was used in these ensembles.
+
+**Recommended final selection:** `xlmr75mbert25` (**59116040**) and `avg3snap` (**59114543**).
+The user still selects these two final submissions in the Kaggle UI.
+
+Code: [`folds.py`](ensembling/folds.py) for same-model averages,
+[`blend.py`](ensembling/blend.py) for character blends, [`snap.py`](ensembling/snap.py) for word snap,
+[`vote.py`](ensembling/vote.py) for a 2-of-3 vote (built as a fallback, not submitted), and
+[`kaggle.py`](ensembling/kaggle.py) for guarded uploads.
