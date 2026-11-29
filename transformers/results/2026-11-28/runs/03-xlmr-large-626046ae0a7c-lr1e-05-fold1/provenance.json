@@ -1,0 +1,43 @@
+{
+  "git_revision": "f3ab31118ed1833497a79b3a4c51823101a76b8d",
+  "python": "3.13.16",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.0.0",
+    "accelerate": "1.12.0",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "pyarrow": "23.0.1",
+    "matplotlib": "3.10.0",
+    "wandb": "0.28.1",
+    "sentencepiece": "0.2.2",
+    "protobuf": "6.33.6"
+  },
+  "inputs": {
+    "data/cv_rows.parquet": "aa206c43385e370094d0e6e4059cacdd414d2c6a74f533e88ef795863f4cd104",
+    "data/test.csv": "8cd69906e64b9626d85a9fcb33df4e6b0d7c3d93290c1b562e4586878688b60d",
+    "data/labeling_sample.csv": "e1c9ab5022422c1ecfafb62c2d47a535078a3271fcdb5d00e9a9fbc25ce2653e",
+    "pseudo_label/output/test_pseudo.parquet": "ea147ef2e4b666800ccf252f2a233102ccafccfa1c381e841b3da789d622a16c",
+    "synthetic/output/full1_clean.parquet": "bb240be40a64274f167752b7ece3e28fe9a9cd1290c840739c9557dde93650c0",
+    "synthetic/output/full1_adversarial.parquet": "6f3d0ffff45b3a68865cee37bfa483fcadad8f7ef8c2bdca2c30b19c1ca069d8"
+  },
+  "source": {
+    "ner/__init__.py": "fa3e64a788c8bf7257ac2eea0762b98172c36b18b254dbc540e07b5b516b4d5b",
+    "ner/artifacts.py": "4f35f73696f6317052fea21fb340cbcaa4b6b700ef13516cd93115633ae443eb",
+    "ner/cv.py": "a5de061980126b15b399b99daf2e545ed166c1401b5229a30d8828671d92847b",
+    "ner/data.py": "d1e0e8c92d2c11f156ae4f22e2f01ce9fcf8e4c8451a28f2ad81f1ad13d990c1",
+    "ner/encoding.py": "809d3279281dcb4b734a373512951a0bacfce12ae0313c77195e366ea47b8810",
+    "ner/evaluate.py": "224f9147a53ec0218768a576b1f75a28dc966b89d942defb7cadcae9abe12281",
+    "ner/experiment.py": "7ecab29699360e3a8da3847f98e3ef9e23b8c59be1c866b57d7a32bcdc57a51b",
+    "ner/inference.py": "850731c9297bad3e0c55536912d123c7f32d515a9ba5ee5149409fa921991a0b",
+    "ner/plots.py": "5fbd15cb2f3c5ef1f6a962bce53b88ee2db2992a1b139e2185a1bc8097574c4b",
+    "ner/predict.py": "af485b0f0c35c3811db6abbe29f3c3c34280522f17c792838d81e9c1804827dc",
+    "ner/preflight.py": "5ac107e8b6ec8e674fd9f1a6730ec42de4038a08ae2f40abe14e452fc71a8389",
+    "ner/recipes.py": "8cbe7ee2e082f828fe40c8abef1f15d648b066f7f153a766f678a4873f400494",
+    "ner/runtime.py": "2f4cdd2bd8029ca2d532b6d38a99a8c986487a7aa75da3e0f685e9f5517e9b51",
+    "ner/train.py": "21cbb5089b398bd10a629a3d0dd456e5158217bf6ecb9cdd288beb6949f6c70c"
+  },
+  "model_revision": "c23d21b0620b635a76227c604d44e43a9f0ee389",
+  "precision": "fp16",
+  "gpu": "Tesla T4"
+}
