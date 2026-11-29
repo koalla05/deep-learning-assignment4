@@ -1,3 +1,5 @@
 run,public_lb
 04-mdeberta-2b09eaff5a62-lr3e-05-fold0,0.63609
 05-mbert-81e05d78d61e-lr5e-05-fold0,0.63436
+07-xlmr-uk-ner-df1d5c2b1754-fold0-lr2e-05+lr3e-05-avg,0.62780
+07-xlmr-uk-ner-df1d5c2b1754-fold0-lr2e-05+lr3e-05-avg-word-level-drop-ukraine,0.60828

@@ -18,9 +18,21 @@ Weights and recovery checkpoints remain on Drive; the results guide explains wha
 [`EvanD/xlm-roberta-base-ukrainian-ner-ukrner`](https://huggingface.co/EvanD/xlm-roberta-base-ukrainian-ner-ukrner)
 with the shared recipe (lr 2e-5 vs 3e-5, then folds 1-2 and the fold ensemble). Its 9-label head
 (PER/ORG/LOC/MISC) is cut down to its trained `O`/`B-LOC`/`I-LOC` rows by `ner.runtime.load_initial_model`;
-plain encoders are unaffected. The notebook clones GitHub and adds the unpushed commits from a git bundle on Drive
-(`MyDrive/dl-a4-ner/xlmr-uk-ner/repo.bundle`) at a pinned commit, so it does not need the branch on
-GitHub.
+plain encoders are unaffected. The notebook checks out the pinned `alla/transformers` commit
+(`4b96de5`) from GitHub; a copy is in `MyDrive/dl-a4-ner/xlmr-uk-ner/`.
+
+`fold0_ensemble.py` averages the saved `probs.pkl` of runs into a submission without needing their
+weights (the lr 2e-5 fold-0 run of notebook 07 lost its weights to a full Drive). It applies the same
+row/text/label checks as `ner.cv.fold_average`, except the weight checksum:
+
+```bash
+python transformers/fold0_ensemble.py probs_lr2e-5.pkl probs_lr3e-5.pkl \
+  --names "lr 2e-5" "lr 3e-5" --out transformers/artifacts/fold0-ensemble
+```
+
+`--aggregation first --kaggle-rules` decodes per word and drops «Україна», which the teacher labels mark
+but the 26 human-labelled Kaggle posts never do (`ner/postprocess.py`). It raised gold26 F1 but lowered the
+public score (0.628 → 0.608), so it is kept only to reproduce notebook 07, step 4.
 
 ## Start a run
 
