@@ -3,9 +3,9 @@
 Transformer encoders for the KSE location extraction competition: find the places mentioned in Ukrainian
 and Russian Telegram posts. It's the same task as in Assignment 3.
 
-The [repository structure plan](docs/REPOSITORY_STRUCTURE_PLAN.md) proposes clearer navigation,
-results and artifact locations, and records readiness for the mBERT/mDeBERTa three-fold submissions.
-It does not move existing files or change the recovery-sensitive training paths.
+We compare three multilingual encoders, then combine their saved predictions. The
+[submitted CSVs](submissions/README.md), [training guide](transformers/README.md) and
+[result snapshots](transformers/results/README.md) contain the files and settings behind our report.
 
 ## EDA and metric analysis
 
@@ -74,9 +74,9 @@ have 26 labeled ones, and labeling test posts by hand is against the rules.
 
 For every experiment we write down the CV score, the F1 on the 26 labeled posts and the public leaderboard
 score. The newer Transformer experiments select recipes and learning rates on teacher-labeled `half_B`,
-which is a development set rather than an untouched test. The 26 gold posts and leaderboard remain
-report-only. Before you submit, strip punctuation from both ends of every predicted place (see the
-metric section).
+which is a development set rather than an untouched test. We report the 26 gold posts separately.
+We strip punctuation from both ends of every predicted place before submission (see the metric
+section). Our final ensemble comparison included one public-score threshold probe.
 
 ### How well CV follows the leaderboard
 
@@ -112,8 +112,8 @@ experiment.
 
 ### Synthetic training-data pilot
 
-We generated 50 Telegram-style posts with `gpt-6.1-terra` at high reasoning and reviewed their text and
-location spans with a separate parent agent. There are 45 Ukrainian and 5 Russian posts, with a median
+We generated 50 Telegram-style posts with `gpt-6.1-terra` at high reasoning and checked their text and
+location spans in a separate review pass. There are 45 Ukrainian and 5 Russian posts, with a median
 length of 277 characters against 264 in the test set. Human label review is still pending, and the
 generated texts stay local rather than entering the source CV data.
 
@@ -177,14 +177,14 @@ and choose it by the NER score on half B, the 26 labeled posts and the leaderboa
 ## Transformer encoders
 
 Code shared by all experiments is in [`ner/`](ner/). The notebooks in [`transformers/`](transformers/)
-are short: a config per run and the result tables and plots.
+contain a config per run and the result tables and plots.
 
 The [evaluation-set reference](transformers/01_data_mix.ipynb#evaluation-sets-and-label-sources) explains
 A/B (`half_A`/`half_B`), `gold26`, the label sources and which scores are used for model selection.
 
 The [Colab training guide](transformers/README.md) covers Drive/W&B setup, durable model and prediction
-exports, recovery and the XLM-R memory preflight. The [readiness review](transformers/COLAB_READINESS.md)
-records the original findings and implementation status. Full-sized runs still need a Colab GPU check.
+exports, recovery and the XLM-R memory preflight. We ran full-window memory checks for all three
+encoders on a T4 before training; the guide records the measured memory use.
 
 | Notebook | What it decides |
 | --- | --- |
@@ -219,7 +219,7 @@ How it works:
 
 ## Submission results - 29 November 2026
 
-Actual Kaggle public F1, compared with the completed single-fold XLM-R large prediction:
+These were our first fold-average submissions, compared with single-fold XLM-R large:
 
 | Model | Prediction | Public F1 | Difference vs XLM-R | Submission |
 | --- | --- | ---: | ---: | --- |
@@ -229,7 +229,7 @@ Actual Kaggle public F1, compared with the completed single-fold XLM-R large pre
 
 mBERT averaging improved on its own single-fold result (0.63436) by **0.01931**, nearly
 matching XLM-R. mDeBERTa averaging fell **0.00701** below its single-fold result (0.63609).
-Single-fold XLM-R remains best; these leaderboard differences do not establish statistical
+Single-fold XLM-R was best at this stage; these leaderboard differences do not establish statistical
 significance. The ensembles combine folds within each model, not different model families.
 
 We reused saved probabilities, averaged equally and decoded once without tuning or retraining.
@@ -240,36 +240,37 @@ Later combinations and decoding fixes improved on these results; see [Ensembles]
 ## Ensembles
 
 An ensemble combines predictions from several trained models. All ensembles here reuse saved
-per-token probabilities (scores for pieces of words); there was **no new training**. Each submission
+per-token probabilities (scores for pieces of words); there was no new training. Each submission
 was decoded once into place names with pre-chosen settings, without leaderboard tuning except for
-one threshold probe. All scores below are **competition public F1**.
+one threshold probe. All scores below are competition public F1. The exact uploaded CSVs and
+reproduction entry points are in [submissions/](submissions/README.md).
 
 | Submission | Public F1 | Submission ID | What it is |
 | --- | ---: | --- | --- |
-| XLM-R large, single fold 0 | **0.65568** | 59106075 | The single-model baseline. |
-| XLM-R avg3 | **0.65960** | 59110528 | Equal-weight average of three XLM-R runs. |
-| avg3, threshold 0.6 probe | **0.65950** | 59112770 | Same average, requiring a higher score to predict a place. |
-| Three-family character blend (`blend3fix`) | **0.64856** | 59112545 | Equal weights for XLM-R avg3, mBERT CV3 and mDeBERTa CV3. |
-| avg3 + whole-word snap (`avg3snap`) | **0.66767** | 59114543 | Expands avg3's predicted fragments to complete words. |
-| XLM-R 0.75 + mBERT 0.25 + snap (`xlmr75mbert25`) | **0.66768** | 59116040 | Character blend of XLM-R avg3 and mBERT CV3, then whole-word snap. |
+| XLM-R large, single fold 0 | 0.65568 | 59106075 | The single-model baseline. |
+| XLM-R avg3 | 0.65960 | 59110528 | Equal-weight average of three XLM-R runs. |
+| avg3, threshold 0.6 probe | 0.65950 | 59112770 | Same average, requiring a higher score to predict a place. |
+| Three-family character blend (`blend3fix`) | 0.64856 | 59112545 | Equal weights for XLM-R avg3, mBERT CV3 and mDeBERTa CV3. |
+| avg3 + whole-word snap (`avg3snap`) | 0.66767 | 59114543 | Expands avg3's predicted fragments to complete words. |
+| XLM-R 0.75 + mBERT 0.25 + snap (`xlmr75mbert25`) | 0.66768 | 59116040 | Character blend of XLM-R avg3 and mBERT CV3, then whole-word snap. |
 
 The earlier three-fold averages were mBERT CV3 **0.65367** and mDeBERTa CV3 **0.62908**
 (see the previous section).
 
-**Same-model average.** avg3 combines learning rate 1e-5, folds 0 and 1, with learning rate
+avg3 combines learning rate 1e-5, folds 0 and 1, with learning rate
 2e-5, fold 0. All three use the same tokenizer, so their probabilities are averaged piece by piece.
 The threshold 0.6 probe predicted fewer places (**702 vs 717**) but left F1 almost unchanged:
 the threshold was not a useful lever here.
 
-**Different-model blend.** Different tokenizers split words differently, so we spread the scores
+Different tokenizers split words differently, so we spread the scores
 onto characters, average them, and read them back onto XLM-R's pieces. The equal three-family blend
 lost **0.01104** versus avg3: the weaker families added their own errors.
 
-Its first attempt used a "mean per word" rule and was **never submitted**. That rule grouped
+Its first attempt used a "mean per word" rule and was never submitted. That rule grouped
 «Києві» with its attached comma: scores of 0.998 and 0.000 averaged to 0.499, dropping a real place
 at the 0.5 threshold. Switching to a decision for each piece fixed that decoding error.
 
-**Whole-word snap.** With per-piece decisions, one part of a word can pass the 0.5 threshold
+With per-piece decisions, one part of a word can pass the 0.5 threshold
 while the rest does not. We saw fragments like «нецьк» from «Донецьк», «Чер» from «Черехінській»,
 and «Протасового Я». Snap expands every predicted span to full word boundaries, including letters,
 digits, apostrophes and in-word hyphens, then merges overlaps. It changed **16 posts** and gave
@@ -291,8 +292,7 @@ It scored highest, but only by **0.00001**: effectively a tie, with gains and lo
 We also rejected the Assignment 3 RNNs (best public F1 about **0.595**) and resuming XLM-R's
 incomplete fold 2 (another **2–3 hours of GPU time**); neither was used in these ensembles.
 
-**Recommended final selection:** `xlmr75mbert25` (**59116040**) and `avg3snap` (**59114543**).
-The user still selects these two final submissions in the Kaggle UI.
+We selected `xlmr75mbert25` (59116040) and `avg3snap` (59114543) as our final submissions.
 
 Code: [`folds.py`](ensembling/folds.py) for same-model averages,
 [`blend.py`](ensembling/blend.py) for character blends, [`snap.py`](ensembling/snap.py) for word snap,

@@ -1,6 +1,7 @@
-# Training on Colab
+# Transformer training and saved predictions
 
-Notebooks 03–05 use the same Drive export and W&B logging code. The optimisation results from
+We trained XLM-R large, mDeBERTa v3 base and mBERT cased in notebooks 03–05.
+They share Drive export and W&B logging code. The optimisation results from
 notebook 02 are incorporated in `ner/recipes.py`: two epochs on sentences, then four on synthetic
 posts. AdamW and the other baseline settings remain unchanged. Each encoder still compares its own
 learning rates before training the remaining folds.
@@ -8,29 +9,37 @@ learning rates before training the remaining folds.
 ## Saved results
 
 [`07_cv3_submissions.ipynb`](07_cv3_submissions.ipynb) prepares a fixed equal-weight
-three-fold submission from local probability snapshots. Select `mbert` or `mdeberta`;
-XLM-R requires all three completed snapshots. It defaults to prepare-only and has
+three-fold submission from local probability snapshots. Select `mbert` or `mdeberta`
+for CV3, or `xlmr3` for our three-run XLM-R average.
+`xlmr` requires all three selected-LR folds and remains unavailable because fold 2
+did not finish. The notebook defaults to prepare-only and has
 separate explicit Kaggle upload/status switches. Shared integrity/averaging logic is
 in `ensembling/folds.py`, with publishing isolated in `ensembling/kaggle.py`.
 Candidates and receipts stay under ignored `transformers/artifacts/cv3-submissions/`.
 
-The [XLM-R recovery and ensemble roadmap](XLMR_RESUME_PLAN_2026-11-29.md) records the verified
-fold-2 recovery point, execution gates, solo submission policy and prioritized ensemble work.
+We did not resume XLM-R fold 2 before the deadline. The [recovery notes](recovery/README.md)
+record its verified checkpoint and the requirements for a full-state continuation.
 
 Completed runs' small, checksum-verified exports are in [results/](results/README.md), with a
 [comparison table](results/2026-11-28/summary.csv). The
 [solo Kaggle results](KAGGLE_RESULTS_2026-11-28.md) record actual public leaderboard scores.
 The [29 November CV3 results](results/2026-11-29/README.md) preserve the separate
 mBERT/mDeBERTa fold-average submissions and their comparison with solo checkpoints.
-Weights and recovery checkpoints remain on Drive; the results guide explains what to copy into Git.
+Weights and recovery checkpoints remain on Drive. The exact uploaded CSVs and ensemble
+recipes are in [submissions/](../submissions/README.md).
 
 ## Start a run
 
-### Resume the rescued experiment
+### How we moved the interrupted experiment
 
-Keep `dl-a4-ner-migrated-20261128` as the immutable backup. The remaining training uses a separate
-`dl-a4-ner-training-20261128` folder on the destination account's Drive. With Drive mounted and the
-reviewed dependencies installed, prepare it from the repository root:
+We kept `dl-a4-ner-migrated-20261128` as the backup and continued training in a separate
+`dl-a4-ner-training-20261128` folder on the destination account's Drive. The rescue
+contained 330 files, 17,323,786,119 bytes (16.13 GiB); every file passed destination
+SHA-256 checks and all 17 completion manifests validated. The mDeBERTa interruption
+was caused by `OSError: [Errno 28] No space left on device` during checkpoint saving.
+
+With Drive mounted and compatible dependencies installed, we prepared the working
+directory from the repository root:
 
 ```bash
 python transformers/prepare_remaining.py \
@@ -53,8 +62,8 @@ python transformers/run_sequence.py --models mdeberta xlmr \
   --project dl-a4-ner
 ```
 
-The queue reuses both completed mDeBERTa trials, resumes fold 1, trains fold 2 and exports its ensemble,
-then runs XLM-R's trials and folds. mBERT's completed outputs remain in the rescue folder. The shared
+The queue reused both completed mDeBERTa trials, resumed fold 1, trained fold 2 and exported its ensemble,
+then ran XLM-R's trials and folds. mBERT's completed outputs remain in the rescue folder. The shared
 `ner/` training code and the recipe are unchanged; the added preparation code handles migration and
 launch settings. Drive capacity and runtime lifetime remain separate from compute-unit availability.
 
@@ -66,7 +75,7 @@ the default runs all three. Each encoder executes the existing notebook's traini
 child process, then exits before the next starts. Drive logs/status live under `sequence/` (or
 `sequence_smoke/`). A failure stops the queue. Rerunning uses the existing bundle verification and
 checkpoint recovery. There is no external polling or automatic allocation of replacement runtimes;
-Colab lifetime and compute-unit limits still apply. Full overnight queue duration remains unmeasured.
+Colab lifetime and compute-unit limits still apply. The complete queue duration was not measured.
 Interrupting the launch cell terminates its process group, including the active training worker.
 The queue rejects a duplicate launch against the same output root within one runtime. This lock does
 not span separate Colab runtimes: run this launcher in only one runtime for these outputs.
@@ -84,8 +93,8 @@ not span separate Colab runtimes: run this launcher in only one runtime for thes
    Restart the runtime when changing installed libraries or the training checkout.
 4. Review the printed recipe and model revision. Run the memory preflight, then the LR trials and folds.
    LR selection uses `half_B` development F1, with lower LR breaking exact ties. The decision is saved.
-5. Keep the final export and reload-inference cells enabled. Submit the exported `submission.csv` to
-   Kaggle manually, then fill the score and numeric submission ID in the score-recording cell.
+5. Keep the final export and reload-inference cells enabled. For ensemble submissions, use the separate guarded upload in
+   `07_cv3_submissions.ipynb`; it preserves the CSV hash, receipt and numeric submission ID.
 
 Set `os.environ["NER_SMOKE"] = "1"` before setup for a shorter end-to-end run. This writes to
 `dl-a4-ner/runs_smoke` on Drive and disables W&B. It still loads the real encoder; the memory preflight
@@ -158,9 +167,9 @@ predictions, probabilities = predict_saved(
 ```
 
 Only unpickle `probs.pkl` files from your own runs. Saved row order, text hashes, labels and offsets
-are checked before fold averaging. Different encoders still require character alignment or entity
-voting for a future cross-model ensemble; token probabilities from different tokenizers cannot be
-directly averaged. These exports retain the information needed for that work.
+are checked before fold averaging. Different encoders require character alignment or entity voting; token probabilities from
+different tokenizers cannot be directly averaged. We used character alignment in
+[`ensembling/blend.py`](../ensembling/blend.py).
 
 ## XLM-R large: memory findings
 
@@ -189,11 +198,20 @@ preflight update enters an experiment. Check the report for headroom before proc
 reduce microbatch/evaluation/inference batches and adjust accumulation to retain the effective batch.
 Do not silently shorten windows or change optimizers just to make the probe pass.
 
-All three encoders passed the full-window preflight on a Colab T4 on 2026-11-28. Peak allocated/reserved
-memory was 10.42/11.21 GiB for XLM-R large, 11.65/13.11 GiB for mDeBERTa and 5.31/6.04 GiB for mBERT
-(14.56 GiB available). See [the verification record](COLAB_VERIFICATION.md) for scope and remaining
-integration checks. These short probes do not establish full-run throughput or guarantee that every
-later allocation fits.
+We ran full-window preflights on a Colab T4 on 2026-11-28 with 14.56 GiB available:
+
+| Encoder | Peak allocated GiB | Peak reserved GiB |
+| --- | ---: | ---: |
+| XLM-R large | 10.42 | 11.21 |
+| mDeBERTa | 11.65 | 13.11 |
+| mBERT | 5.31 | 6.04 |
+
+All passed. These short probes do not establish full-run throughput or guarantee
+that every later allocation fits. We also completed bounded two-stage training,
+Drive export/reload and 477-row submission checks for each real encoder, plus live
+W&B training and ensemble uploads. A separate probe process retaining 3.08 GiB of
+unused CUDA cache caused one mDeBERTa smoke retry; it was process contention, not
+evidence that the standalone recipe needed changing.
 
 mDeBERTa's checkpoint loads FP16 weights by default under the pinned Transformers version. That caused
 `Attempting to unscale FP16 gradients` on the T4. The shared loader now explicitly loads FP32 training

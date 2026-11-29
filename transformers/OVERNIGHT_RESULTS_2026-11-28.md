@@ -1,10 +1,11 @@
-# Overnight training: morning verification
+# Overnight training: 28 November morning snapshot
 
-The queue started at 01:23 UTC on 2026-11-28 with training revision
+We started the queue at 01:23 UTC on 2026-11-28 with training revision
 `a358886abab06f47fe87f443441c07db938d177c` on the KSE account's T4. This is a results snapshot,
-not a declaration that the queue has finished. At 07:40 UTC, the GPU was 97% utilized, the active
+not the final result. At 07:40 UTC, the GPU was 97% utilized, the active
 mDeBERTa log was one second old, and training had reached step 1,057/2,642 of the next fold's sentence
-stage. No restart or new training job was launched during this audit.
+stage. Later completed runs are in [the results index](results/README.md), and
+public scores are in [the solo submission report](KAGGLE_RESULTS_2026-11-28.md).
 
 ## Completion and preservation
 
@@ -14,13 +15,10 @@ stage. No restart or new training job was launched during this audit.
 | mDeBERTa v3 base | Both fold-0 LR trials completed; remaining fold training active | First trial's full bundle checksum-verified; second trial has a completion manifest, matching metrics checksum and successful W&B upload; final ensemble/reload still pending |
 | XLM-R large | Queued; not started | No full-training results yet |
 
-The queue was still running. Incomplete work is not classified as a failure. The inspected logs contain
-no OOM or training exception. The audit did not stop the runtime, alter the training source, or change
-the queue. Colab's lifetime/unit limits can still interrupt the remaining work; this runtime had
-already used over six hours at the activity check. Full completion in the original runtime remains
-uncertain.
+The queue was still running and the inspected logs had no OOM or training exception.
+The runtime had already used over six hours, so completion within its lifetime was uncertain.
 
-Remote checksum verification covered all four completed mBERT run bundles, the first completed
+We verified checksums for all four completed mBERT run bundles, the first completed
 mDeBERTa run, and the mBERT ensemble, including their model files. Every audited submission has the
 expected 477 unique test IDs in the expected order. All six audited bundles recorded successful W&B
 uploads. The second mDeBERTa trial completed after the full audit's directory snapshot; its metrics
@@ -38,14 +36,14 @@ half B is the development set used for LR selection. Gold26 is a small human-lab
 | mBERT fold 0, LR 5e-5 | 0.8952 | 0.8712 | 0.8267 |
 | mBERT fold 1, LR 5e-5 | 0.8807 | 0.8719 | 0.8052 |
 | mBERT fold 2, LR 5e-5 | 0.8886 | 0.8653 | 0.6944 |
-| **mBERT three-fold ensemble** | **0.8905** | **0.8997** | **0.8158** |
+| mBERT three-fold ensemble | 0.8905 | 0.8997 | 0.8158 |
 | mDeBERTa fold 0, LR 3e-5 | 0.8923 | 0.8502 | 0.8052 |
 | mDeBERTa fold 0, LR 5e-5 | 0.9054 | 0.8498 | 0.8267 |
 
 mBERT selected LR 5e-5. Its selected folds have mean sentence CV F1 0.8978 (sample SD 0.0085), and
 mean half-B F1 0.8694. Averaging their token probabilities improves half-B F1 to 0.8997. The mDeBERTa
 trial scores favor 3e-5 by only 0.00045; this small gap is not evidence of a reliable LR advantage.
-Compare its final ensemble once available rather than ranking its single fold against an ensemble.
+We did not compare its unfinished ensemble with the completed mBERT ensemble.
 Gold26 varies substantially across folds and contains only 26 posts, so avoid strong conclusions from
 that score alone. No Kaggle submission was made or leaderboard score recorded by this audit.
 
@@ -62,7 +60,7 @@ Downloaded results live in the ignored local folder
 - `local-verification.json`: independent local verification results.
 - `mdeberta-lr5e-05-*.json`: the second trial's later metrics, upload status and completion manifest.
 
-Local verification passed archive CRC and every downloaded file's manifest checksum. Across more
+We checked the archive CRC and every downloaded file's manifest checksum. Across more
 than five million token probability rows, values were finite, bounded and normalized; character
 offsets were within their texts. Re-decoding saved probabilities reproduced all six audited
 submissions with **zero differing posts**. Re-averaging the selected mBERT folds reproduced the stored

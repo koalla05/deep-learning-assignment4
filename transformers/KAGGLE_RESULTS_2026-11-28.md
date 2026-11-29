@@ -1,19 +1,16 @@
-# Solo Transformer submissions — 28 November 2026
+# Solo Transformer submissions — 28–29 November 2026
 
-## CV3 addition - 29 November 2026
-
-The [fixed three-fold results](results/2026-11-29/README.md) are now submitted
-separately from the solo checkpoints. mBERT CV3 scored **0.65367** (59108413),
-up **0.01931** from its solo result. mDeBERTa CV3 scored **0.62908** (59108416),
-down **0.00701**. Both completed; receipts and prediction checksums are preserved.
-Solo XLM-R remains highest at **0.65568**. No post-result tuning was performed.
+We submitted one fine-tuned fold-0 checkpoint from each family. Later fold averages
+and ensembles are recorded in [the 29 November results](results/2026-11-29/README.md):
+mBERT CV3 scored 0.65367 (59108413), up 0.01931 from solo; mDeBERTa CV3 scored
+0.62908 (59108416), down 0.00701. Solo XLM-R scored 0.65568.
 
 ## XLM-R addition — 29 November 2026
 
-The completed XLM-R large fold-0 checkpoint was submitted without resuming fold 2:
+We submitted the completed XLM-R large fold-0 checkpoint without resuming fold 2:
 `03-xlmr-large-626046ae0a7c-lr1e-05-fold0`, LR `1e-5`, two sentence epochs plus four
-synthetic epochs. Submission **59106075** completed with public F1 **0.65568**, compared with
-**0.63609** for mDeBERTa and **0.63436** for mBERT. This is a single-checkpoint submission,
+synthetic epochs. Submission 59106075 completed with public F1 0.65568, compared with
+0.63609 for mDeBERTa and 0.63436 for mBERT. This is a single-checkpoint submission,
 not an ensemble; the leaderboard comparison does not establish statistical significance.
 
 The unchanged CSV matched its source manifest, contained all 477 official IDs in order, and
@@ -44,7 +41,8 @@ Before upload through the Kaggle CLI, each CSV and run config matched its comple
 manifest. Both files contain the official test set's 477 IDs in exactly the same order, with
 `text_id,locations` columns and valid lists of location strings. The exported predictions were unchanged.
 
-The local files are in the ignored directory `transformers/artifacts/kaggle-submissions-20261128/`:
+The exact upload files are collected in [submissions/](../submissions/README.md).
+Original local files remain in `transformers/artifacts/kaggle-submissions-20261128/`:
 
 - `mbert_single_fold0_20261128.csv`
 - `mdeberta_v3_base_single_fold0_20261128.csv`
@@ -54,5 +52,4 @@ The local files are in the ignored directory `transformers/artifacts/kaggle-subm
 
 The submission files and records are also preserved on the secondary account's Drive under
 `MyDrive/dl-a4-ner-training-20261128/kaggle-submissions/20261128-solo/`.
-The original migrated bundles remain unchanged. Submission and preservation use the file API and
-do not execute code in, restart or stop the active training kernel.
+The original migrated bundles remain unchanged.

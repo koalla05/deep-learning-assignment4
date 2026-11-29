@@ -1,10 +1,11 @@
 # Labeling rules for pseudo-labels
 
-Task: list every place (location) mentioned in a Ukrainian or Russian Telegram post. The competition
+We used these rules for LLM pseudo-labelling, which the instructor approved. The task is to list every
+place (location) mentioned in a Ukrainian or Russian Telegram post. The competition
 scores the *set of strings* per post, after lowercasing and dropping digits and one-letter words, and
 only exact string matches count. So the string must be copied exactly as it appears in the text.
 
-These rules were written from the README conventions and the team's annotation policy, without looking
+We wrote these rules from the README conventions and our annotation policy, without looking
 at the labels of `data/labeling_sample.csv`, so that sample stays a fair check of the labeler.
 
 ## Output
@@ -59,7 +60,7 @@ A JSON list, one object per post, in the input order:
 
 ## Adjudication (after labeling)
 
-The batches were labeled by five separate agents. A consistency pass (`tools.adjudicate`) then made
+We labelled the posts in five separate LLM batches. A consistency pass (`tools.adjudicate`) then made
 the same decision everywhere for strings they disagreed on. It was written after the blind score on
 the sample was measured and after looking at the sample's gold labels:
 

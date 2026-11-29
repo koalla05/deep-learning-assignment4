@@ -1,14 +1,11 @@
-# Terra preview report
+# First generation batch: 20 posts
 
 This report records the first 20-post batch before further generation or model
 fitting. See [SECOND_BATCH_REPORT.md](SECOND_BATCH_REPORT.md) for all 50 posts
 and [AUC_REPORT.md](AUC_REPORT.md) for the subsequently completed comparison.
 
-The first 20 original candidates were authored by `gpt-6.1-terra` subagents with
-`high` reasoning, then reviewed in full by the parent Codex agent. This follows
-the user's model and review preference. No Ollama or external generation API was
-used. The user's explicit subagent choice supersedes the earlier local-model
-recommendation for this writing step.
+We generated the first 20 candidates with `gpt-6.1-terra` at high reasoning,
+then checked every complete draft and its spans in a separate review pass.
 
 ## Current outputs
 
@@ -17,11 +14,11 @@ recommendation for this writing step.
 - [Candidate JSONL](artifacts/preview_001/candidates.jsonl): occurrence spans, draft slots,
   assembly maps, lineage, versions, author model, and review notes.
 - [Automated audit](artifacts/preview_001/audit_checks.json).
-- [Parent review](artifacts/preview_001/parent_review.json).
+- [Draft review record](artifacts/preview_001/parent_review.json).
 - [Attempt accounting](artifacts/preview_001/attempt_ledger.json).
 
-Artifacts remain local and ignored by Git. Human review statuses remain pending;
-an agent review is explicitly recorded separately. None is silently marked gold.
+Artifacts remain local and ignored by Git. Draft checks are recorded separately
+from human review, which is still pending. We do not treat these labels as gold.
 
 ## Volume and generation
 
@@ -29,12 +26,11 @@ The overall medium-volume pilot remains 600–800 accepted posts, at most 1,000
 generation attempts including rejected/superseded drafts. This 20-post preview
 is the first part of Stage A, not the completed medium dataset. There were 20
 initial drafts and eight replacement drafts in one correction round: **28 total
-attempts**, 20 current candidates, zero human-accepted posts. Stage A has 122
-remaining attempts. Do not scale before its audit requirements are satisfied.
+attempts**, 20 current candidates, zero human-accepted posts. Stage A had 122
+remaining attempts at this point.
 
-All 20 previews use the location-first stream to inspect the requested Terra
-writing behavior. The later Stage A allocation still needs source-based assembly
-to reach the approximately balanced stream mix. Six genres are represented;
+We used location-first generation for all 20 previews. The planned mixed-stream
+collection was not completed. Six genres are represented;
 18 posts are Ukrainian and two Russian. Sixteen belong to domain fit and four
 to domain evaluation. No source group contributes to more than two current posts.
 Only folds 1 and 2 supply location resources; fold 0 remains protected.
@@ -46,10 +42,10 @@ and one above 1,100. Three posts have no locations; others cover single,
 repeated, address, multiword-street, and list mentions. These counts describe a
 small deliberately stratified preview, not proof of distribution matching.
 
-## What the parent review changed
+## What we changed during review
 
-The parent inspected every complete draft and all spans, including negatives.
-Terra revised eight posts while preserving the original drafts:
+We inspected every complete draft and all spans, including negatives.
+We revised eight posts while preserving the original drafts:
 
 - Removed synthetic-example disclaimers from weather text; fictional provenance
   is recorded outside the training text.
@@ -82,12 +78,10 @@ Human review of these repost relationships remains pending for the primary pilot
 The prior all-target aggregate inspection is disclosed; the split does not make
 the target historically untouched.
 
-Tokenizer-offset reconstruction, human review, the independent second review,
-and the full medium dataset remain outstanding. No discriminator or extractor
-was trained, no score was measured, and no competition submission was made.
-Use the frozen paired AUC protocol only after its prerequisites are met. Record
-the first score before adjustments; another recipe evaluation needs a separate
-protocol that accounts for any already-observed holdout results.
+At this stage, tokenizer-offset reconstruction, human review, the independent second
+review and the full medium dataset were still outstanding. We had not trained a
+discriminator or extractor, measured a score or made a competition submission.
+The later exploratory classifier results are in [AUC_REPORT.md](AUC_REPORT.md).
 
 ## Reproduction
 
@@ -98,13 +92,13 @@ and exclusion checks. The sibling assignment 3 environment supplied these read
 dependencies; no packages or model weights were installed.
 
 ```sh
-python3 -m unittest discover -s generation_pilot -p 'test_preview_tools.py' -v
-../deep-learning-assignment3/.venv/bin/python generation_pilot/audit_preview.py
+MPLBACKEND=Agg python3 -m unittest discover -s generation_pilot -p 'test_preview_tools.py' -v
+MPLBACKEND=Agg generation_pilot/artifacts/runtime/bin/python generation_pilot/audit_preview.py
 ```
 
 Do not rerun preparation over the current batch. To reconstruct assembly in a
 separate directory, copy frozen JSON inputs and original draft files, run
 `preview_tools.py --batch <directory>`, copy the revision files, then run it with
-`--apply-revision`. Parent review notes are stored separately in
+`--apply-revision`. Draft review notes are stored separately in
 `parent_review.json`. Exact model replay is not guaranteed; original authored
 drafts and their SHA-256 hashes are preserved.

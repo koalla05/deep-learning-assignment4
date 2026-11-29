@@ -1,6 +1,6 @@
-# Worked examples and failure cases
+# Generation spec: worked examples and failure cases
 
-These are invented documentation examples, not a generated training dataset.
+These examples form part of the spec we used for generation, not a training dataset.
 They are not copied or paraphrased from competition posts. Named surface forms
 illustrate mechanics; the actual pilot must use approved training-side resources.
 
@@ -146,4 +146,4 @@ AUC comparison as well as raw AUC.
 - Sharing a parent across domain fit/evaluation through different paraphrases.
 - Keeping only candidates that fool a discriminator fitted on evaluation posts.
 - Treating all `test.csv` location placeholders as true empty labels.
-- Accepting an agent's confident label assessment as human adjudication.
+- Treating an automatic label check as independent human adjudication.

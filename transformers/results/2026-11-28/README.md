@@ -1,11 +1,10 @@
 # Completed Transformer results
 
-`summary.csv` indexes the completed runs, their metrics and their ensemble input paths. Actual Kaggle
-scores have separate columns from local teacher-label scores. `STATUS.md` records the unfinished
-queue at collection time; it is not a live training monitor.
+We indexed completed runs, metrics and ensemble input paths in [summary.csv](summary.csv).
+Actual Kaggle scores have separate columns from local teacher-label scores.
 
-29 November retrieval update: selected XLM-R **fold1** now has a verified compact
-snapshot alongside fold0. Its 477 predictions and Half-A/B/Gold26 metrics reproduce
+On 29 November we added a verified compact snapshot for selected XLM-R fold1
+alongside fold0. Its 477 predictions and Half-A/B/Gold26 metrics reproduce
 exactly; fold2 still has no final snapshot. See the
 [retrieval and continuation preparation](../../recovery/README.md) and
 [fresh verification evidence](../2026-11-29/recovery/fold1-verification.json).
@@ -31,9 +30,7 @@ Run settings and provenance remain in the source run's `config.json` and `proven
 
 These are **sentence-stage** alternatives, not the synthetic-epoch-3 weights associated with the
 earlier XLM-R validation peak. No verified intermediate synthetic-stage weights remained in the
-completed trials' work directories. The copied models have not been evaluated or selected as replacements.
-A separate file-only helper performed the copies and was shut down afterwards. The training kernel
-remained busy, and its log was one second old at the final health check.
+completed trials' work directories. We have not evaluated or selected the copied models as replacements.
 
 Each run has one directory:
 
@@ -101,7 +98,9 @@ row = metadata["rows"][split][post]
 Before averaging folds, check that text IDs, text hashes, label order and token offsets match.
 Different architectures have different tokenizers: their array rows cannot be averaged directly.
 Use character alignment or decoded-entity voting for cross-model ensembles. These extracts include
-the offsets and texts needed to implement that alignment; they are not an automatic ensemble runner.
+the offsets and texts needed for that alignment. We use
+[`ensembling/folds.py`](../../../ensembling/folds.py) for verified snapshot averaging
+and [`ensembling/blend.py`](../../../ensembling/blend.py) for character alignment.
 The current `ner.cv.fold_average` expects full original bundles and should not be pointed at these
 partial snapshots.
 

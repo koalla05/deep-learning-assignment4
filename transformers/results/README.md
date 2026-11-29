@@ -1,14 +1,15 @@
 # Training result snapshots
 
-These directories hold small, reviewable exports from completed training runs. They are evidence for
+We keep compact, checksum-verified exports from completed training runs here. They support
 the reported results, not complete inference bundles. Weights and recovery state remain on Drive.
 
-The latest [CV3 submission results](2026-11-29/README.md) include actual Kaggle
+The latest [submission results](2026-11-29/README.md) include actual Kaggle
 receipts, prediction hashes and comparisons with the earlier solo checkpoints.
+The uploaded CSVs are also collected in [submissions/](../../submissions/README.md).
 
 ## What to bring from Drive
 
-For each **completed** run, copy these files from `runs/<run-name>/` to
+For each completed run, we copied these files from `runs/<run-name>/` to
 `transformers/results/<date>/runs/<run-name>/`:
 
 - `config.json`, `provenance.json`: exact recipe, source/input hashes and package versions.
@@ -16,7 +17,7 @@ For each **completed** run, copy these files from `runs/<run-name>/` to
 - `decoding.json`, `submission.csv`: decoding settings and the exact exported predictions.
 - `wandb.json`: the run ID and dashboard URL; never copy credentials.
 - `kaggle/*.json`, when available: actual leaderboard results and prediction hashes.
-- The original `complete.json`, renamed **`source-complete.json`** in the snapshot.
+- The original `complete.json`, renamed `source-complete.json` in the snapshot.
 
 Verify each copied file against its SHA-256 in the original completion manifest. That manifest also
 lists large files deliberately omitted here; its presence does not make a Git snapshot loadable as a
@@ -36,13 +37,14 @@ Drive copy. An unfinished run's checkpoints belong on Drive, not in the results 
 
 ## Current Drive locations
 
-On the secondary account, the immutable backup is `MyDrive/dl-a4-ner-migrated-20261128/` and the
+The immutable backup is `MyDrive/dl-a4-ner-migrated-20261128/` and the
 active output is `MyDrive/dl-a4-ner-training-20261128/`. mBERT's completed runs are in the backup;
 mDeBERTa and XLM-R runs are in the active output. Kaggle receipts and human-readable submission files
 are in the active output's `kaggle-submissions/20261128-solo/` directory.
 
 The `2026-11-28/` snapshot was collected using file reads without interrupting training. Only completed
-runs are included. See `summary.csv` for a compact comparison and the dated status note for the
-unfinished queue. Teacher-label development scores and actual Kaggle public scores have separate columns.
+runs are included. See [summary.csv](2026-11-28/summary.csv) for a compact comparison.
+XLM-R fold2 did not finish. Teacher-label development scores and actual Kaggle public
+scores have separate columns.
 `train_minutes` is copied from each run's saved metrics. For resumed runs it can describe only the
 last invocation, so it should not be used to compare total model training costs across architectures.
