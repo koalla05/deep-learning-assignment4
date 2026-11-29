@@ -1,4 +1,6 @@
-# deep-learning-assignment4
+# Deep Learning Assignment4
+
+**GitHub repository:** `https://github.com/koalla05/deep-learning-assignment4`
 
 Transformer encoders for the KSE location extraction competition: find the places mentioned in Ukrainian
 and Russian Telegram posts. It's the same task as in Assignment 3, so the RNN results from there are our
@@ -511,12 +513,6 @@ families added their own errors. Giving mBERT only 0.25 and then snapping change
 We also considered the Assignment 3 RNNs for the ensemble (best public F1 about 0.595) and rejected them:
 they are at least 0.03 below every Transformer submission.
 
-We selected `xlmr75mbert25` (59116040) and `avg3snap` (59114543) as our final submissions. Code:
-[`folds.py`](ensembling/folds.py) for same-model averages, [`blend.py`](ensembling/blend.py) for
-character blends, [`snap.py`](ensembling/snap.py) for word snap, [`vote.py`](ensembling/vote.py) for a
-2-of-3 vote (built as a fallback, not submitted), and [`kaggle.py`](ensembling/kaggle.py) for guarded
-uploads.
-
 ## What did not work
 
 | Idea | Result | Why we think it failed |
@@ -531,7 +527,7 @@ uploads.
 | Threshold 0.6 | 0.65950 against 0.65960 | fewer places, same F1 |
 | Equal blend of three model families | -0.01104 against XLM-R avg3 | weaker models added errors |
 | mDeBERTa fold average | -0.00701 against its single fold | not clear; the difference is small |
-| Removing «Україна» from predictions (a teammate's test) | better on `gold26`, about -0.02 public | `gold26` conventions don't transfer to the public set |
+| Removing «Україна» from predictions | better on `gold26`, about -0.02 public | `gold26` conventions don't transfer to the public set |
 | `gpt-6.1-terra` synthetic pilot (50 posts) | adversarial result inconclusive | too few posts; replaced by the 5,839 Distil Labs posts |
 
 ## What we learned
