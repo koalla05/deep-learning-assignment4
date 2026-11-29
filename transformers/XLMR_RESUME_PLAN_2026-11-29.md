@@ -7,6 +7,14 @@ Subsequent update: the selected fold-0 solo XLM-R submission **59106075** comple
 29 November with public F1 **0.65568**, without resuming training. Phase F is complete;
 recovery and ensemble phases remain unexecuted. See [the submission record](KAGGLE_RESULTS_2026-11-28.md).
 
+Later preparation update: **fold1 compact probabilities and reports are now local**,
+with fresh full-Drive-bundle/checkpoint checksums and exact prediction verification.
+Training stays on the original Colab account; Kaggle is for submissions.
+The H100 allocation probe was rejected and A100 allocation returned service
+unavailable twice, so no faster-GPU environment was verified. A read-only
+preflight adapter now exists; the dedicated execution adapter and stage1
+continuation test remain launch gates. See [recovery preparation](recovery/README.md).
+
 ## Decision and priorities
 
 Continue on the same Google account, **gavva0908@gmail.com**, using the existing data and
