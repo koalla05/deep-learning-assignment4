@@ -124,6 +124,17 @@ class KaggleSubmissionTests(unittest.TestCase):
         self.assertIn(self.candidate.sha256, result["description"])
         self.assertIn(result["candidate_id"], result["description"])
 
+    def test_manifest_description_is_used_without_losing_identity(self):
+        self.candidate.manifest["submission_description"] = "Weighted char blend, whole-word snap"
+        (self.candidate.directory / "candidate.json").write_text(
+            json.dumps(self.candidate.manifest)
+        )
+        prepared = submit(self.candidate, runner=FakeRunner([]))
+        self.assertTrue(prepared["description"].startswith("Weighted char blend, whole-word snap "))
+        self.assertIn(self.candidate.sha256, prepared["description"])
+        self.assertIn(prepared["candidate_id"], prepared["description"])
+        self.assertNotEqual(prepared["candidate_id"], self.prepared["candidate_id"])
+
     def test_upload_persists_intent_before_command_and_correlates_success_without_id(
         self,
     ):

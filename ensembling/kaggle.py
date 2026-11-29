@@ -87,7 +87,8 @@ def _identity(candidate: Candidate, competition: str) -> SubmissionResult:
         raise SubmissionError("Invalid competition identifier.")
     if not re.fullmatch(r"[0-9a-f]{64}", candidate.sha256):
         raise SubmissionError("Candidate checksum must be a full SHA256.")
-    prefix = f"{candidate.model_key}_cv3_"
+    label = candidate.manifest.get("label", "cv3")
+    prefix = f"{candidate.model_key}_{label}_"
     name = candidate.csv_path.name
     suffix = name.removeprefix(prefix).removesuffix(".csv")
     if (
@@ -97,7 +98,7 @@ def _identity(candidate: Candidate, competition: str) -> SubmissionResult:
         or not candidate.sha256.startswith(suffix)
     ):
         raise SubmissionError(
-            "Candidate CSV must be named <model>_cv3_<hashprefix>.csv."
+            f"Candidate CSV must be named <model>_{label}_<hashprefix>.csv."
         )
     if candidate.csv_path.resolve().parent != candidate.directory.resolve():
         raise SubmissionError("Candidate CSV must be inside the candidate directory.")
@@ -112,12 +113,17 @@ def _identity(candidate: Candidate, competition: str) -> SubmissionResult:
         allow_nan=False,
     )
     identity = hashlib.sha256(payload.encode()).hexdigest()
+    description = candidate.manifest.get(
+        "submission_description", f"{candidate.model_key} {label.upper()}"
+    )
+    if not isinstance(description, str) or not description.strip():
+        raise SubmissionError("Submission description must be nonempty text.")
     return {
         "competition": competition,
         "candidate_id": identity,
         "sha256": candidate.sha256,
         "fileName": name,
-        "description": f"{candidate.model_key} CV3 sha256={candidate.sha256} candidate={identity}",
+        "description": f"{description} sha256={candidate.sha256} candidate={identity}",
         "status": "prepared",
         "publicScore": None,
     }

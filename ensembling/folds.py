@@ -22,13 +22,19 @@ DECODING = {"threshold": 0.5, "aggregation": "token", "merge": "bio"}
 class Preset:
     prefix: str
     model: str
-    learning_rate: float
+    learning_rate: float | None
+    runs: tuple[tuple[float, int], ...] = ()
+    label: str = "cv3"
+
+    @property
+    def specs(self):
+        """(run name, fold, learning rate) per member; default is folds 0-2 at one LR."""
+        runs = self.runs or tuple((self.learning_rate, k) for k in range(3))
+        return tuple((f"{self.prefix}-lr{lr:g}-fold{k}", k, lr) for lr, k in runs)
 
     @property
     def members(self):
-        return tuple(
-            f"{self.prefix}-lr{self.learning_rate:g}-fold{k}" for k in range(3)
-        )
+        return tuple(name for name, _, _ in self.specs)
 
 
 PRESETS = {
@@ -37,6 +43,13 @@ PRESETS = {
     ),
     "mdeberta": Preset("04-mdeberta-2b09eaff5a62", "microsoft/mdeberta-v3-base", 3e-5),
     "xlmr": Preset("03-xlmr-large-626046ae0a7c", "FacebookAI/xlm-roberta-large", 1e-5),
+    "xlmr3": Preset(
+        "03-xlmr-large-626046ae0a7c",
+        "FacebookAI/xlm-roberta-large",
+        None,
+        runs=((1e-5, 0), (1e-5, 1), (2e-5, 0)),
+        label="avg3",
+    ),
 }
 
 
@@ -63,7 +76,8 @@ def _write(path, value):
     )
 
 
-def _load(directory, preset, fold):
+def _load(directory, preset, index):
+    name, fold, learning_rate = preset.specs[index]
     metadata_path = directory / "ensemble/metadata.json"
     if not metadata_path.exists():
         raise FileNotFoundError(
@@ -72,15 +86,15 @@ def _load(directory, preset, fold):
     metadata = _json(metadata_path)
     config = _json(directory / "config.json")
     manifest = _json(directory / "source-complete.json")
-    for name in ("config.json", "decoding.json"):
-        if _hash(directory / name) != manifest["files"][name]:
-            raise ValueError(f"Source checksum mismatch: {directory / name}")
+    for source in ("config.json", "decoding.json"):
+        if _hash(directory / source) != manifest["files"][source]:
+            raise ValueError(f"Source checksum mismatch: {directory / source}")
     if (
         metadata["format_version"] != 1
-        or config["name"] != preset.members[fold]
+        or config["name"] != name
         or metadata["run"] != config["name"]
         or config["fold"] != fold
-        or config["learning_rate"] != preset.learning_rate
+        or config["learning_rate"] != learning_rate
         or metadata["model"] != preset.model
         or config["model"] != preset.model
     ):
@@ -145,7 +159,8 @@ def _load(directory, preset, fold):
                 ):
                     raise ValueError(f"Invalid token offsets: {split}")
                 outputs[split].append((token_offsets, probs[indptr[i] : indptr[i + 1]]))
-    identity = {k: v for k, v in config.items() if k not in ("name", "fold")}
+    varying = ("name", "fold") + (("learning_rate", "stage2_lr") if preset.runs else ())
+    identity = {k: v for k, v in config.items() if k not in varying}
     evidence = {
         "run": metadata["run"],
         "metadata_sha256": _hash(metadata_path),
@@ -223,14 +238,14 @@ def prepare(
         raise ValueError("Official test texts differ from evaluation texts")
     missing = [
         f"fold-{fold}: {Path(snapshot_root) / name / 'ensemble/metadata.json'}"
-        for fold, name in enumerate(preset.members)
+        for name, fold, _ in preset.specs
         if not (Path(snapshot_root) / name / "ensemble/metadata.json").exists()
     ]
     if missing:
         raise FileNotFoundError("Missing completed snapshots: " + "; ".join(missing))
     members = [
-        _load(Path(snapshot_root) / name, preset, k)
-        for k, name in enumerate(preset.members)
+        _load(Path(snapshot_root) / name, preset, i)
+        for i, name in enumerate(preset.members)
     ]
     first = members[0][0]
     for metadata, _, config, _ in members[1:]:
@@ -268,13 +283,13 @@ def prepare(
         list(official.text_id), [locations_by_id[i] for i in official.text_id]
     ).to_csv(index=False)
     digest = hashlib.sha256(csv.encode()).hexdigest()
-    filename = f"{model_key}_cv3_{digest[:12]}.csv"
+    filename = f"{model_key}_{preset.label}_{digest[:12]}.csv"
     identity = {
         "format_version": 1,
         "model_key": model_key,
         "model": preset.model,
         "members": [m[3] for m in members],
-        "weights": [1 / 3] * 3,
+        "weights": [1 / len(members)] * len(members),
         "decoding": DECODING,
         "metrics": metrics,
         "rows": len(official),
@@ -283,7 +298,9 @@ def prepare(
     }
     output_root = Path(output_root)
     output_root.mkdir(parents=True, exist_ok=True)
-    destination = output_root / f"{model_key}_cv3"
+    if preset.runs:
+        identity["label"] = preset.label
+    destination = output_root / f"{model_key}_{preset.label}"
     with tempfile.TemporaryDirectory(dir=output_root) as temp:
         stage = Path(temp) / "candidate"
         stage.mkdir()
