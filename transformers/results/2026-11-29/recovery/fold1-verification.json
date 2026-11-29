@@ -1,0 +1,25 @@
+{
+  "run": "03-xlmr-large-626046ae0a7c-lr1e-05-fold1",
+  "source_evidence": {
+    "run": "03-xlmr-large-626046ae0a7c-lr1e-05-fold1",
+    "metadata_sha256": "2c0711d5e519dd32e1ba3f466a8eabf0d1e71a87badfc0996dbab76cb11fbd7b",
+    "manifest_sha256": "90fb40d9510683b96bf9dcf6021a092f7af17498fb7b4d89f4237bea968250a1",
+    "probabilities_sha256": "efc11b7e3f1238db2686ebfd108c4bdbfbcbb5489be9e57b0b5ecfe21f78abc7",
+    "source_sha256": {
+      "probs.pkl": "906c0bc8bb9d6fab10edc392488b619a29d536a964f6fc6682cf706f1e1dacae",
+      "rows.json": "770f803c54ca13c04e36f2011a4bc052ff40a82c7d3a30f91d84a6d248afe29f",
+      "decoding.json": "f5b71360d5fd42d07b343243cd1330b135a8715b2c83c331bd330f8dc7da49f0",
+      "config.json": "df288c1e768c6214d47e3598347a2c34c1ae2576357f68f2df7cb8e62bd74a0b"
+    }
+  },
+  "official_posts": 477,
+  "differing_submission_rows": 0,
+  "metrics_reproduced_exactly": [
+    "half_A",
+    "half_B",
+    "gold26"
+  ],
+  "fold0_fold1_identity_texts_rows_offsets_match": true,
+  "cv3_blocked": "Missing completed snapshots: fold-2: transformers/results/2026-11-28/runs/03-xlmr-large-626046ae0a7c-lr1e-05-fold2/ensemble/metadata.json",
+  "archive_sha256": "1ea5b11f16ff8087c58278d36a9812455f9611d717ce85152b46e0af916c2d70"
+}

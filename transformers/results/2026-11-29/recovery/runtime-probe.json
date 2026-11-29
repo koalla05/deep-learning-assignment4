@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-29",
+  "training_platform": "colab",
+  "kaggle_usage": "submissions_only",
+  "cpu_runtime": {
+    "drive_root_accessible": true,
+    "python": "3.13.18",
+    "packages": {
+      "torch": "2.14.1+cpu",
+      "transformers": "5.22.1",
+      "accelerate": "1.15.0",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "pyarrow": "23.0.1",
+      "matplotlib": "3.10.0",
+      "wandb": "0.28.1",
+      "sentencepiece": "0.2.2",
+      "protobuf": "6.33.6"
+    },
+    "local_free_gib": 225.7322120666504,
+    "released": true
+  },
+  "gpu_allocation_attempts": [
+    {
+      "requested": "H100",
+      "result": "backend_rejected_accelerator",
+      "cause_established": false
+    },
+    {
+      "requested": "A100",
+      "attempts": 2,
+      "result": "service_unavailable",
+      "entitlement_established": false
+    }
+  ],
+  "gpu_allocated": false,
+  "gpu_environment_verified": false,
+  "training_started": false,
+  "active_sessions_at_cleanup": 0
+}
