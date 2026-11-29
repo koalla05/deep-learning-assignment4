@@ -39,7 +39,9 @@ Raising the XLM-R threshold from 0.5 to 0.6 made no useful difference
 `I` after an `O` starts a new entity. Our final blend uses 0.75 XLM-R / 0.25 mBERT,
 followed by this same snapping step.
 
-From the repository root, with the training dependencies installed:
+From the repository root, with the training dependencies installed (as a script,
+run it with `PYTHONPATH=.`). We reran this into an empty folder and got all seven
+ensemble CSVs back byte for byte:
 
 ```python
 from pathlib import Path
