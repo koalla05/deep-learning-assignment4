@@ -7,9 +7,21 @@ learning rates before training the remaining folds.
 
 ## Saved results
 
+[`07_cv3_submissions.ipynb`](07_cv3_submissions.ipynb) prepares a fixed equal-weight
+three-fold submission from local probability snapshots. Select `mbert` or `mdeberta`;
+XLM-R requires all three completed snapshots. It defaults to prepare-only and has
+separate explicit Kaggle upload/status switches. Shared integrity/averaging logic is
+in `ensembling/folds.py`, with publishing isolated in `ensembling/kaggle.py`.
+Candidates and receipts stay under ignored `transformers/artifacts/cv3-submissions/`.
+
+The [XLM-R recovery and ensemble roadmap](XLMR_RESUME_PLAN_2026-11-29.md) records the verified
+fold-2 recovery point, execution gates, solo submission policy and prioritized ensemble work.
+
 Completed runs' small, checksum-verified exports are in [results/](results/README.md), with a
 [comparison table](results/2026-11-28/summary.csv). The
 [solo Kaggle results](KAGGLE_RESULTS_2026-11-28.md) record actual public leaderboard scores.
+The [29 November CV3 results](results/2026-11-29/README.md) preserve the separate
+mBERT/mDeBERTa fold-average submissions and their comparison with solo checkpoints.
 Weights and recovery checkpoints remain on Drive; the results guide explains what to copy into Git.
 
 ## Start a run
