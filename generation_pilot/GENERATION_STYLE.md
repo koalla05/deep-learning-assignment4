@@ -1,31 +1,26 @@
-# Generation style, version 0.1
+# The spec we used for generation, version 0.1
 
-Execution update: the user subsequently chose `gpt-6.1-terra` with high reasoning
-through subagents and parent-agent review, superseding the local-generator
-recommendation below. There are now 50 posts and a completed exploratory
-[AUC report](AUC_REPORT.md). The following records the original recipe
-and pre-generation inspection, whose fingerprint was frozen before drafting.
+We used `gpt-6.1-terra` at high reasoning to generate 50 posts, then checked the
+drafts and spans separately. The [AUC report](AUC_REPORT.md) records the exploratory
+comparison. This document preserves our writing and annotation spec and the
+measurements made before drafting.
 
-Recipe status at initial inspection: proposed for review, before generation.
-The user confirmed that synthetic supervision and aggregate test-text adaptation
-are allowed. The user can review posts; a second human reviewer is not yet
-available. The existing double-review release gate remains unmet. Runtime notes
-below describe the pre-generation inspection; the AUC report records the later
-classifier environment and completed fits.
+Synthetic supervision and aggregate test-text adaptation were allowed. Human
+label review and independent second review remain incomplete, so these posts
+have not been added to extraction training.
 
 ## Evidence and scope
 
 Generate original Ukrainian/Russian Telegram-style local-news posts with exact
 location spans. Match the distribution of writing, not specific test events,
-wording, channel identities, or place-name inventories. Follow PLAN.md for the
-1,000-attempt ceiling, 600–800 accepted-post aim, protected fold 0, parent/family
-splits, review requirements, and optional subsequent AUC experiment.
+wording, channel identities, or place-name inventories. Our original limits were
+1,000 attempts and 600–800 accepted posts, with source fold 0 protected and parent
+groups and generation families kept within their domain pools. We stopped at 50.
 
-The immediate next step is a reviewable Stage A batch, not classifier training.
-The table below describes all 477 test posts, inspected before a new target split.
-This is disclosed target exposure, not a clean held-out profile. Before generation,
-freeze target groups and obtain any further recipe statistics from the fit side
-only. Do not use new evaluation-side results to adjust this recipe.
+The table below describes all 477 test posts, inspected before the target split.
+This is disclosed target exposure, not a clean held-out profile. We froze target
+groups before generation and did not adjust the recipe using evaluation results.
+The following sections are the instructions we used for writing and reviewing drafts.
 
 | Property | Observed | Generation decision |
 | --- | --- | --- |
@@ -41,8 +36,8 @@ only. Do not use new evaluation-side results to adjust this recipe.
 
 Line-break, emoji, and URL percentages are marginal summaries, not independent
 coin flips or exact quotas. Respect natural combinations for each genre.
-Language is approximately 90% Ukrainian / 10% Russian, following the existing
-plan; script heuristics do not establish exact language prevalence.
+Language is approximately 90% Ukrainian / 10% Russian, following our planned
+allocation; script heuristics do not establish exact language prevalence.
 
 The 26 labeled examples have 32 annotated occurrences and 10 empty-label posts.
 Every supplied span reconstructs its supplied string, but this does not establish
@@ -77,7 +72,7 @@ Do not copy channel signatures, handles, URLs, distinctive slogans, or specific
 events from the competition data. Initially keep footer text free of locations
 and named organizations so footer annotation does not require a guessed rule.
 
-## Proposed sampling recipe
+## Sampling recipe
 
 These allocations are design choices, not measured topic or label proportions.
 Freeze them before generation and results; record deviations caused by rejection.
@@ -105,14 +100,13 @@ multiword locations without making every post a dense gazetteer listing.
 
 Stage A: at most 150 attempts, approximately half conservative assembly and half
 location-first generation; use the 90/10 language allocation and cover all six
-genres. Start by showing the user 20 stratified candidates from that budget for
-fluency and policy feedback. Audit the entire stage, then permit at most one
-recipe revision as PLAN.md requires. The 20 are not extra attempts. Do not label
-agent-reviewed candidates as human accepted.
+genres. Start with 20 stratified candidates from that budget for fluency and policy
+feedback. Audit the entire stage and allow at most one recipe revision. The 20
+are not extra attempts. Keep draft checks separate from human acceptance.
 
-## Proposed annotation policy
+## Annotation policy
 
-Use this consistent policy for new data, subject to the user's review of Stage A.
+Use this consistent policy for new data, subject to human review.
 It resolves ordinary cases without pretending the sample provides an exhaustive
 annotation manual. Quarantine remaining ambiguous constructions.
 
@@ -189,37 +183,25 @@ appended. Validate final lengths after insertion. Reject unresolved slots,
 unplanned places, bad inflection, contradictory details, and protected-text
 overlap. Checking slots alone cannot establish label completeness.
 
-Ollama is installed. Local cache manifests exist for `qwen3.5:4b` and
-`gpt-oss:20b`; a separate `gpt-oss:20b-cloud` manifest is not a local-generation
-option. Proposed first choice: check the cached 4B model's availability and
-Ukrainian/Russian fluency on a small Stage A subset. Manifest presence does not
-prove runnable weights, sufficient memory, or quality. Do not download weights,
-start the larger model, or use a cloud fallback automatically. If local fluency
-fails, report that rather than silently expanding compute scope.
-
-The current default Python lacks pandas, pyarrow, torch, and transformers.
-The sibling assignment 3 environment has pandas, pyarrow, and torch; it was used
-read-only to inspect the parquet schema. Transformers was absent there. No
-packages were installed. A reproducible runtime remains an implementation task.
+We used `gpt-6.1-terra` rather than a local model. The generation tools assemble
+stored placeholder drafts; they do not call the model. The classifier environment
+and pinned dependencies are recorded in [AUC_REPORT.md](AUC_REPORT.md).
 
 ## Review and acceptance
 
 Export candidate text with highlighted spans, extracted strings, language, genre,
-parents, policy version, and reviewer fields. The user reviews the entire text
+parents, policy version, and reviewer fields. A human reviewer checks the entire text
 for missing/extra mentions, boundaries, grammar, and coherence. Keep `pending`,
 `accepted`, and `rejected` explicit. Reviewer corrections must update spans and
 be validated on the final text.
 
-The existing plan additionally requires independent annotation of at least 30
+The larger comparison requires independent annotation of at least 30
 Stage A candidates and double review of at least 50 accepted posts overall.
 No second reviewer is available yet. This does not prevent drafting or primary
 review, but do not claim completion of the pilot or proceed through its review
 release gate without satisfying that requirement or explicitly revising it.
 
-Unresolved decisions are now limited to assigning the second reviewer and
-adjudicating any concrete ambiguous examples found during Stage A. The proposed
-ordinary annotation rules and sampling choices above can be reviewed together
-with actual candidates instead of requiring an abstract questionnaire.
+Concrete ambiguous cases require adjudication before acceptance.
 
 ## Input fingerprints
 

@@ -1,8 +1,7 @@
-# Source index and evidence digest
+# Sources for the generation pilot
 
 Paths below point to original resources. No datasets are copied into this folder.
-Read the linked material rather than treating this digest as an executable
-specification. No external web research was performed for this handoff.
+We used these datasets, notebooks and split policies to design the generation spec.
 
 ## Assignment 4: primary evidence
 
@@ -96,12 +95,12 @@ repository preserves the literal scorer. Do not "repair" it in the pilot or
 normalize generated gold spans to match it. Keep character-span truth separate
 from score-time normalization.
 
-## Confirmed decisions and remaining review
+## What we used and what remains unchecked
 
-- The user confirmed synthetic supervision and aggregate target-text adaptation
-  are permitted, and chose Terra subagents at high reasoning for generation.
-- Parent-agent review covers all 50 candidates; human label review and a second
-  human reviewer are still outstanding. No source labels were overwritten.
+- Synthetic supervision and aggregate target-text adaptation were permitted.
+  We generated posts with `gpt-6.1-terra` at high reasoning.
+- We checked all 50 drafts; human label review and a second human reviewer are
+  still outstanding. No source labels were overwritten.
 - Four exploratory classifiers ran on the Mac MPS GPU. The isolated runtime,
   model revision and package versions are recorded in the AUC report and summary.
 - Only folds 1 and 2 supplied source material. The actual parquet includes

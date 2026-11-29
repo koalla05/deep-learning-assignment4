@@ -1,0 +1,19 @@
+{
+  "models": [
+    "mdeberta",
+    "xlmr"
+  ],
+  "status": "running",
+  "jobs": [
+    {
+      "model": "mdeberta",
+      "status": "passed",
+      "log": "/content/drive/MyDrive/dl-a4-ner-training-20261128/sequence/20261128T120541401891Z-mdeberta.log"
+    },
+    {
+      "model": "xlmr",
+      "status": "running",
+      "log": "/content/drive/MyDrive/dl-a4-ner-training-20261128/sequence/20261128T120541401891Z-xlmr.log"
+    }
+  ]
+}

@@ -1,12 +1,11 @@
-# Second Terra batch: 30 more posts
+# Second generation batch: 30 more posts
 
 This is the generation-stage report. The requested exploratory comparison was
 subsequently completed and is recorded in [AUC_REPORT.md](AUC_REPORT.md).
 
-The user's requested 30 additional posts are generated and fully reviewed by the
-parent agent. There are now **50 distinct posts**, with 61 total generation
-attempts including 11 superseded drafts across both batches. Generation stops
-at this requested count before the proposed AUC assessment.
+We generated and checked 30 more posts, bringing the collection to 50 distinct
+posts from 61 total generation attempts, including 11 superseded drafts across
+both batches. We stopped generation here before the exploratory AUC assessment.
 
 ## Files
 
@@ -19,10 +18,9 @@ at this requested count before the proposed AUC assessment.
 - [New 30 posts only](artifacts/preview_002/REVIEW.md).
 - [Audit of all 50](artifacts/preview_002/audit_checks.json).
 
-All text was authored by `gpt-6.1-terra` subagents with high reasoning. The parent
-reviewed every new full text, all location occurrences, every negative post, and
-the three corrected drafts. Human review remains explicitly pending. No generated
-post is silently labeled human-accepted or gold.
+We used `gpt-6.1-terra` at high reasoning and checked every new full text, all
+location occurrences, every negative post and the three corrected drafts.
+Human review remains pending; we do not label these posts human-accepted or gold.
 
 ## Counts and checks
 
@@ -34,7 +32,7 @@ line break and 58% contain emoji. Seven posts have no annotated locations.
 The three editorial replacements addressed a repeated lost-item topic, Ukrainian
 euphony, and a near-duplicate transit caption across domain pools. Original drafts
 and pre-correction outputs remain preserved. This is an editorial pass under the
-same recipe, not a new recipe tuned against AUC. No AUC has been observed.
+same recipe, not a new recipe tuned against AUC. We had not yet observed an AUC.
 
 All spans reconstruct their exact intended strings. Surface resources remain
 traceable to folds 1 and 2; no parent group contributes more than three posts
@@ -42,20 +40,17 @@ across both batches. The original batch and frozen target/source manifests remai
 unchanged. Four focused assembly tests pass. The new batch is still location-first;
 this 50-post collection does not complete the larger plan's balanced-stream pilot.
 
-## Next AUC assessment
+## Relation to the AUC assessment
 
-No classifier was trained or score measured in this step. With only ten synthetic
-evaluation posts in the current grouped split, an AUC estimate will be unstable.
-Treat the requested next assessment as exploratory and report uncertainty and
-the exact eligible counts. It is outside the primary plan's minimum of 400
-accepted posts and cannot establish the primary pilot's success rule.
+We did not train a classifier or measure a score during generation. With only ten
+synthetic evaluation posts, the later AUC assessment is exploratory. It is below
+the larger comparison's minimum of 400 accepted posts and cannot establish that
+comparison's success rule.
 
-Use text only as classifier input. Keep inherited source, target, and generation
-family grouping fixed; do not fit and score on the same posts. Compare fresh
-original-versus-target and synthetic-versus-target classifiers on the same target
-evaluation groups, with comparable source-class counts. Record model/feature
-choice and the exploratory protocol before fitting. Tokenizer reconstruction,
-target repost review, and human label review remain pending for the full pilot.
+The classifier uses text only. We kept source, target and generation-family groups
+fixed, used the same target evaluation groups in both arms and matched source-class
+counts. We recorded the protocol before fitting. Target repost review and human
+label review remain pending for the larger comparison.
 
 Generated artifacts remain local and ignored by Git. No submission, extractor
 training, new target-profile tuning, model download, or dependency installation

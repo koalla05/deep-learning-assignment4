@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "files": {
+    "config.json": "e5b30ce186a6397add12b271fac6fd549e1cfa8302d447781b0e8c36a68a058c",
+    "decoding.json": "f5b71360d5fd42d07b343243cd1330b135a8715b2c83c331bd330f8dc7da49f0",
+    "grad_flow.json": "d6c13f5048cacaf006040e9a862aefc037cebbfe40f976a46c7b82bf083a245d",
+    "history.json": "32c476d71fd76df623648ee536baadf1b78f267e80bc6f3a1bfd4c684feb1e63",
+    "metrics.json": "33ba5be405bc1a90b48a5f49493220e26caf0f7cb7ca34a1c199b8582a98c7fb",
+    "model/config.json": "832032b7f7e2cf32f8dbd3e56b196dd37563094f151f40319d93bffe8d82682a",
+    "model/model.safetensors": "a86b2047e37ebbd37a52f6630069c94c105add13de4b1b9263e3e330d7dd9629",
+    "model/tokenizer.json": "ec6cfd3f3b81bb12c74a1d5d22dde8bd91af1c8302fb13a7ccbc35f929b39a6a",
+    "model/tokenizer_config.json": "4fc60794a881af56b54427ef5b5ffdf53e86154cce68cd32b0374f9e26052429",
+    "probs.pkl": "99a23f34564618c86ca89d3f25e21721a974fb2d511cb8f5273adb316f9d0c9a",
+    "provenance.json": "da6b8db4d763eeb245bc6be8f8dfaf17638158275cccb7057b7e90244f9225f8",
+    "rows.json": "334a7a1847dae797a2e952ae9d33d14d0c3861a8ac530435e7c325ed0627c429",
+    "submission.csv": "5ff516c66c24930f9f84e1bbb1d99707d56fc59f48ac906fdc419b8e41fbbf5d",
+    "wandb.json": "dba25f83891d64f90e11c7e94b5c2d675899d0b4de696da5181471ccee1b9940"
+  }
+}

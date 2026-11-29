@@ -1,0 +1,146 @@
+{
+  "captured_at": "2026-11-29T15:06:50.666964+00:00",
+  "python": "3.13.18",
+  "numpy": "2.4.6",
+  "fold1": {
+    "verified_files": {
+      "config.json": {
+        "sha256": "df288c1e768c6214d47e3598347a2c34c1ae2576357f68f2df7cb8e62bd74a0b",
+        "bytes": 1121
+      },
+      "decoding.json": {
+        "sha256": "f5b71360d5fd42d07b343243cd1330b135a8715b2c83c331bd330f8dc7da49f0",
+        "bytes": 66
+      },
+      "grad_flow.json": {
+        "sha256": "52d27bd7c64173cb52bd5dfd083d2fda8a82777f446283e75f2271b14adbb8ed",
+        "bytes": 65020
+      },
+      "history.json": {
+        "sha256": "8594fa9aa595d95495c767e06478997b25a44c079ee1ffd33ab6b831d8f06a70",
+        "bytes": 30546
+      },
+      "metrics.json": {
+        "sha256": "31f90079bb9479d9bdaf534ff0eb94d28125203ae20bc27dd2fbbc1abaeca51f",
+        "bytes": 456
+      },
+      "model/config.json": {
+        "sha256": "c3052b585f0a0a9d12f1fe778b05bcb291ca32209f8aefafeeb5422044081f0b",
+        "bytes": 894
+      },
+      "model/model.safetensors": {
+        "sha256": "12e62177725477176e6bb428b37337fe27826a651d18d1cad7f44097bb2b63e3",
+        "bytes": 2235424100
+      },
+      "model/tokenizer.json": {
+        "sha256": "ee96851b457cbd07c14d5ec14ec18abbe8bacc5d209ae517dfd27edcb48dc6ac",
+        "bytes": 16781585
+      },
+      "model/tokenizer_config.json": {
+        "sha256": "c019e3e4f7f901adf680dde303c7d964de86675a13e089bcc0f614d3fce75333",
+        "bytes": 314
+      },
+      "probs.pkl": {
+        "sha256": "906c0bc8bb9d6fab10edc392488b619a29d536a964f6fc6682cf706f1e1dacae",
+        "bytes": 22631296
+      },
+      "provenance.json": {
+        "sha256": "b1c4c628c1b6a80931d6f6c89719f4509f6e019de7c3d902701033c157bc2974",
+        "bytes": 2404
+      },
+      "rows.json": {
+        "sha256": "770f803c54ca13c04e36f2011a4bc052ff40a82c7d3a30f91d84a6d248afe29f",
+        "bytes": 4465255
+      },
+      "submission.csv": {
+        "sha256": "9399f7e3189865f4d53cf41f430421e59ff8fd2ebb5c06b79d32ff5d0c73cf99",
+        "bytes": 20780
+      },
+      "wandb.json": {
+        "sha256": "0a175ec1fe56b029c43127947e2a1a921314b9766ad9a05ae21cdfb1d12f2bbb",
+        "bytes": 133
+      }
+    },
+    "run": "03-xlmr-large-626046ae0a7c-lr1e-05-fold1",
+    "metrics": {
+      "cv": {
+        "f1": 0.908354,
+        "precision": 0.9145,
+        "recall": 0.9023
+      },
+      "synthetic": {
+        "f1": 0.93201345,
+        "precision": 0.9196,
+        "recall": 0.9447
+      },
+      "half_B": {
+        "f1": 0.89456869,
+        "precision": 0.8974,
+        "recall": 0.8917
+      },
+      "half_A": {
+        "f1": 0.91478697,
+        "precision": 0.9217,
+        "recall": 0.908
+      },
+      "gold26": {
+        "f1": 0.84210526,
+        "precision": 0.7273,
+        "recall": 1.0
+      },
+      "train_minutes": 225.5
+    }
+  },
+  "fold2": {
+    "checkpoint": "/content/drive/MyDrive/dl-a4-ner-training-20261128/runs/03-xlmr-large-626046ae0a7c-lr1e-05-fold2/work/stage-1/checkpoints/checkpoint-1500",
+    "verified_files": {
+      "config.json": {
+        "sha256": "c3052b585f0a0a9d12f1fe778b05bcb291ca32209f8aefafeeb5422044081f0b",
+        "bytes": 894
+      },
+      "model.safetensors": {
+        "sha256": "f6bbe5595ba975e7255157324b74fdc4df1bda5ba50d342399dea5a0ae5e9edd",
+        "bytes": 2235424100
+      },
+      "observations.json": {
+        "sha256": "bd4792edb6313b5faa7879c3321138061fe0deded6468abd214cc4ea35e464ea",
+        "bytes": 32211
+      },
+      "optimizer.pt": {
+        "sha256": "0aa5c9afaaf087cbb5244c7b96254857eccfca055ca25f4c05cd82bc9fcec041",
+        "bytes": 4471087984
+      },
+      "rng_state.pth": {
+        "sha256": "3f3b8bc68a27bdc684433430d19ab76046e7c3be547c6b15bace81cd54dc170e",
+        "bytes": 14645
+      },
+      "scaler.pt": {
+        "sha256": "b840b7d984992ae41e67c2ab1be6867fded3dfcbf1727be74b7f123abab2f99e",
+        "bytes": 1383
+      },
+      "scheduler.pt": {
+        "sha256": "91361a094ff556330c8783456b571cf165e8042c66fdc3b30ed16a9a7c9fe407",
+        "bytes": 1465
+      },
+      "tokenizer.json": {
+        "sha256": "ee96851b457cbd07c14d5ec14ec18abbe8bacc5d209ae517dfd27edcb48dc6ac",
+        "bytes": 16781585
+      },
+      "tokenizer_config.json": {
+        "sha256": "c019e3e4f7f901adf680dde303c7d964de86675a13e089bcc0f614d3fce75333",
+        "bytes": 314
+      },
+      "trainer_state.json": {
+        "sha256": "cb368f5d1aefc5a915eef339bf8c86121c4b702770d26e49a679706f86ff333a",
+        "bytes": 12504
+      },
+      "training_args.bin": {
+        "sha256": "6a494a7dbb8e34d4db7cdf25a09d4ccee0078d6642489e4f24c366cd94a93eb6",
+        "bytes": 5329
+      }
+    },
+    "global_step": 1500,
+    "max_steps": 2642
+  },
+  "training_started": false
+}

@@ -1,0 +1,47 @@
+{
+  "name": "03-xlmr-large-626046ae0a7c-lr1e-05-fold0",
+  "model": "FacebookAI/xlm-roberta-large",
+  "revision": "c23d21b0620b635a76227c604d44e43a9f0ee389",
+  "data": {
+    "sentences": null,
+    "synthetic": "none",
+    "synthetic_repeat": 1,
+    "weight_by_test_like": false
+  },
+  "stage2_data": {
+    "sentences": 0,
+    "synthetic": "all",
+    "synthetic_repeat": 1,
+    "weight_by_test_like": false
+  },
+  "stage2_epochs": 4,
+  "stage2_lr": 6.6666666666666675e-06,
+  "fold": 0,
+  "optimizer": "adamw",
+  "learning_rate": 1e-05,
+  "scheduler": "linear",
+  "warmup_ratio": 0.1,
+  "weight_decay": 0.01,
+  "layer_lr_decay": 1.0,
+  "epochs": 2,
+  "batch_size": 2,
+  "grad_accumulation": 16,
+  "max_grad_norm": 1.0,
+  "label_smoothing": 0.0,
+  "freeze_embeddings": false,
+  "max_length": 256,
+  "stride": 64,
+  "label_all_subtokens": true,
+  "eval_batch_size": 4,
+  "inference_batch_size": 4,
+  "gradient_checkpointing": true,
+  "checkpoint_steps": 250,
+  "precision": "auto",
+  "seed": 42,
+  "eval_sentences_per_epoch": 3000,
+  "final_eval_sentences": null,
+  "grad_flow_every": 50,
+  "tags": [
+    "03-xlmr-large"
+  ]
+}

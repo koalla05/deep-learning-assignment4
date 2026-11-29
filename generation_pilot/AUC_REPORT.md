@@ -1,11 +1,11 @@
 # Exploratory adversarial validation of the 50 generated posts
 
-Synthetic-versus-target ROC AUC is **0.7574 raw** and **0.8545 controlled**.
-The matched original-source baseline is **0.9479 raw** and **0.7312 controlled**.
+We measured synthetic-versus-target ROC AUC of 0.7574 raw and 0.8545 controlled.
+The matched original-source baseline is 0.9479 raw and 0.7312 controlled.
 Lower AUC toward 0.5 means less separation by this particular trained classifier.
 The raw result favors the synthetic texts; the controlled result does not.
 Neither paired difference has a 95% interval excluding zero, so the comparison
-is **inconclusive** at this sample size.
+is inconclusive at this sample size.
 
 ## Results
 
@@ -28,12 +28,13 @@ subsets, their difference cannot isolate a causal formatting effect.
 
 ## What ran
 
-The user explicitly requested this exploratory run before expanding the dataset.
-It is separate from PLAN.md's primary experiment, which requires at least 400
-accepted posts and three seeds. Domain labels use only source/target membership;
+We ran this exploratory comparison before expanding the dataset.
+It is separate from the larger comparison described in [the pilot overview](README.md),
+which requires at least 400 accepted posts and three seeds. Domain labels use only
+source/target membership;
 location annotations are not used. Human location-label review remains pending.
 
-Four fresh `FacebookAI/xlm-roberta-base` classifiers were fine-tuned on the Mac's
+We fine-tuned four fresh `FacebookAI/xlm-roberta-base` classifiers on the Mac's
 MPS GPU, one for each condition and source arm. Settings follow the previous
 notebook: learning rate 2e−5, two epochs, training batch 16, seed 42, fixed padding,
 final epoch, no checkpoint selection or tuning. The model revision is pinned to
@@ -71,8 +72,8 @@ without the human repost audit required by the full pilot.
 
 ## Implementation and verification
 
-[evaluation/domain_classifier.py](../evaluation/domain_classifier.py) now contains
-the shared classifier configuration, masking, controlled-input filtering, encoding,
+We share the implementation in [evaluation/domain_classifier.py](../evaluation/domain_classifier.py):
+classifier configuration, masking, controlled-input filtering, encoding,
 training, and prediction. The existing notebook calls this module; its original
 outputs remain labeled historical rather than presented as newly recomputed.
 
@@ -117,16 +118,16 @@ Model weights were downloaded into `artifacts/model_cache`. Repository texts
 were not uploaded to a generation or compute service.
 
 ```sh
-generation_pilot/artifacts/runtime/bin/python -m unittest discover \
+MPLBACKEND=Agg generation_pilot/artifacts/runtime/bin/python -m unittest discover \
   -s generation_pilot -p 'test_*.py' -v
 
 # Requires the local combined_050 candidates, preview_002 manifests and model cache.
 # Preparation refuses to overwrite existing inputs. Inspect saved results first.
-HF_HUB_OFFLINE=1 HF_HUB_DISABLE_PROGRESS_BARS=1 TOKENIZERS_PARALLELISM=false \
+MPLBACKEND=Agg HF_HUB_OFFLINE=1 HF_HUB_DISABLE_PROGRESS_BARS=1 TOKENIZERS_PARALLELISM=false \
   generation_pilot/artifacts/runtime/bin/python generation_pilot/run_adversarial.py \
   prepare --output generation_pilot/artifacts/new_reproduction
 
-HF_HUB_OFFLINE=1 HF_HUB_DISABLE_PROGRESS_BARS=1 TOKENIZERS_PARALLELISM=false \
+MPLBACKEND=Agg HF_HUB_OFFLINE=1 HF_HUB_DISABLE_PROGRESS_BARS=1 TOKENIZERS_PARALLELISM=false \
   generation_pilot/artifacts/runtime/bin/python generation_pilot/run_adversarial.py \
   run --output generation_pilot/artifacts/new_reproduction
 ```

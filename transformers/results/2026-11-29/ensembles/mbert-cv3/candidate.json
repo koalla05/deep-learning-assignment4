@@ -1,0 +1,79 @@
+{
+  "format_version": 1,
+  "model_key": "mbert",
+  "model": "google-bert/bert-base-multilingual-cased",
+  "members": [
+    {
+      "run": "05-mbert-81e05d78d61e-lr5e-05-fold0",
+      "metadata_sha256": "06a1c3d18f0c3d46f03bcf1aa5ec56bf64419d3ec8d096f4dd7be55b7fad4776",
+      "manifest_sha256": "f713eed36c9ed4d7427d373c9a9f1087f35f50291612673fd468702183e0b2e9",
+      "probabilities_sha256": "ff093867180abb132279fde4f1e25d164d45b6dfddf55f8f4e09e15404563328",
+      "source_sha256": {
+        "probs.pkl": "14121cc91fe37d15663a46023521fe3c34842f83da3f6d04d8ae7e9efb9c518c",
+        "rows.json": "d067cceef1c05052c7f269c2f3b6c489023b79e2fc6c4bc46a3223dd0c8bc507",
+        "decoding.json": "f5b71360d5fd42d07b343243cd1330b135a8715b2c83c331bd330f8dc7da49f0",
+        "config.json": "759d47ab6279d689b7f70f1052be9e39e3df069909ae5603086e8024348c65ad"
+      }
+    },
+    {
+      "run": "05-mbert-81e05d78d61e-lr5e-05-fold1",
+      "metadata_sha256": "773ba73c33b19882d70d6fd5dcdbc1ab6b6097db67c34026952e1d0c0b0f2732",
+      "manifest_sha256": "663d19162b474161e0177d09816e57bfb32a30bf52bdc8317bed9013c3f37bb9",
+      "probabilities_sha256": "907de0947cd6072837f63c3e5539c45cc47cd3e35681090a8f4181e1bdb81dce",
+      "source_sha256": {
+        "probs.pkl": "b00a56be48bf695753acd76d2a6ec3036af25cda5f42e76fd1c4e7793682fea8",
+        "rows.json": "770f803c54ca13c04e36f2011a4bc052ff40a82c7d3a30f91d84a6d248afe29f",
+        "decoding.json": "f5b71360d5fd42d07b343243cd1330b135a8715b2c83c331bd330f8dc7da49f0",
+        "config.json": "13572d8f44fcd031b1dcdae0cec892d1c34aa29ac40515600f3feefe5aa539f2"
+      }
+    },
+    {
+      "run": "05-mbert-81e05d78d61e-lr5e-05-fold2",
+      "metadata_sha256": "952fb44ac0026fa9a9be924c0f12c87a255965b42d7280a51f367b117eefa7a5",
+      "manifest_sha256": "07f58ba1ce7ffaf7a9ec14668edce8ad4663b9063bed237e20f6bfedbfc64bad",
+      "probabilities_sha256": "2d132fcc2fb2e2c72b0a41fa2ddb105fff9e503513207db04cc7019abcb1f1bf",
+      "source_sha256": {
+        "probs.pkl": "aa56c925753cae1ce0287c10ade140315046b1d5d849d29e685976a80e4b98ce",
+        "rows.json": "334a7a1847dae797a2e952ae9d33d14d0c3861a8ac530435e7c325ed0627c429",
+        "decoding.json": "f5b71360d5fd42d07b343243cd1330b135a8715b2c83c331bd330f8dc7da49f0",
+        "config.json": "4e8ef9778b0dd22859ea8be222c56e42b20c0960b978d29a49aa0ff653846b86"
+      }
+    }
+  ],
+  "weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "decoding": {
+    "threshold": 0.5,
+    "aggregation": "token",
+    "merge": "bio"
+  },
+  "metrics": {
+    "half_A": {
+      "f1": 0.89049338,
+      "precision": 0.8625,
+      "recall": 0.9204
+    },
+    "half_B": {
+      "f1": 0.89968652,
+      "precision": 0.8858,
+      "recall": 0.914
+    },
+    "gold26": {
+      "f1": 0.81578947,
+      "precision": 0.7045,
+      "recall": 0.9688
+    }
+  },
+  "rows": 477,
+  "csv_filename": "mbert_cv3_55d44b4f5a9d.csv",
+  "csv_sha256": "55d44b4f5a9dfe0b466ee63b4a8a06dd2f122ad1f6786f44aad8211b4299f5ac",
+  "files": {
+    "averaged.npz": "b4d05484246deb03f2bbd80f86497324647ed6c353657b1d13ffc4d8ac908059",
+    "mbert_cv3_55d44b4f5a9d.csv": "55d44b4f5a9dfe0b466ee63b4a8a06dd2f122ad1f6786f44aad8211b4299f5ac",
+    "metrics.json": "10c2482690312f8284b35a59da86ab770cf95f66384264df853fec54b295e862",
+    "official.csv": "8f907577e74dd250659615e384969eb8f3cb7d30545ce268e9a97a6db3990fc2"
+  }
+}

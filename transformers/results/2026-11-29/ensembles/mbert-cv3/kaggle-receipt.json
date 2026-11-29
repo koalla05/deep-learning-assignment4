@@ -1,0 +1,11 @@
+{
+  "candidate_id": "83c2fa3ec2375c5ffea7548e464b5fd4307aee3a0adb2fa6d970b5c17aefa61c",
+  "competition": "kse-ua-location-extraction-2026",
+  "date": "2026-11-29 14:42:46.067000",
+  "description": "mbert CV3 sha256=55d44b4f5a9dfe0b466ee63b4a8a06dd2f122ad1f6786f44aad8211b4299f5ac candidate=83c2fa3ec2375c5ffea7548e464b5fd4307aee3a0adb2fa6d970b5c17aefa61c",
+  "fileName": "mbert_cv3_55d44b4f5a9d.csv",
+  "publicScore": "0.65367",
+  "ref": "59108413",
+  "sha256": "55d44b4f5a9dfe0b466ee63b4a8a06dd2f122ad1f6786f44aad8211b4299f5ac",
+  "status": "complete"
+}

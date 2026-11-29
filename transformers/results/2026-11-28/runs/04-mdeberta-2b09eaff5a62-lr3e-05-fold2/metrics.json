@@ -1,0 +1,28 @@
+{
+  "cv": {
+    "f1": 0.89948974,
+    "precision": 0.8902,
+    "recall": 0.909
+  },
+  "synthetic": {
+    "f1": 0.94697773,
+    "precision": 0.9361,
+    "recall": 0.9582
+  },
+  "half_B": {
+    "f1": 0.86024845,
+    "precision": 0.8394,
+    "recall": 0.8822
+  },
+  "half_A": {
+    "f1": 0.88915956,
+    "precision": 0.8711,
+    "recall": 0.908
+  },
+  "gold26": {
+    "f1": 0.77333333,
+    "precision": 0.6744,
+    "recall": 0.9062
+  },
+  "train_minutes": 41.5
+}
